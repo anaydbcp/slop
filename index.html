@@ -4,7 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>slop</title>
+  <style>
+    html, body { margin: 0; background: #3a3f6b; color: #fff4e0; font-family: system-ui, sans-serif; }
+    main { max-width: 900px; margin: 0 auto; padding: 48px 24px 64px; }
+    .title { font-size: 96px; color: #ff6fae; line-height: 1; margin: 0; }
+    .specimen { font-size: 40px; line-height: 1.25; margin-top: 32px; }
+    .digits { color: #ffd84a; }
+    .disclaimer { margin-top: 48px; padding: 20px 24px; background: #23263f; border-radius: 12px; }
+    .disclaimer h2 { font-size: 28px; margin: 0 0 12px; font-weight: normal; }
+    .disclaimer p { margin: 0; font-size: 18px; line-height: 1.5; color: #d8d4ea; }
+    svg { display: block; max-width: 100%; height: auto; }
+  </style>
 </head>
 <body>
+  <main>
+    <h1 class="title" data-letters>slop</h1>
+
+    <div class="specimen">
+      <div data-letters>ABCDEFGHIJKLM</div>
+      <div data-letters>NOPQRSTUVWXYZ</div>
+      <div class="digits" data-letters>0123456789 !?&amp;</div>
+    </div>
+
+    <section class="disclaimer">
+      <h2 data-letters>Just for fun</h2>
+      <p>I am NOT a developer. Everything here is AI slop I made purely for fun. All projects are completely free and make no profit.</p>
+    </section>
+  </main>
+  <script type="module" src="letters.js"></script>
 </body>
 </html>
