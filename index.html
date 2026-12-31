@@ -4,32 +4,65 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>slop</title>
-  <style>
-    html, body { margin: 0; background: #3a3f6b; color: #fff4e0; font-family: system-ui, sans-serif; }
-    main { max-width: 900px; margin: 0 auto; padding: 48px 24px 64px; }
-    .title { font-size: 96px; color: #ff6fae; line-height: 1; margin: 0; }
-    .specimen { font-size: 40px; line-height: 1.25; margin-top: 32px; }
-    .digits { color: #ffd84a; }
-    .disclaimer { margin-top: 48px; padding: 20px 24px; background: #23263f; border-radius: 12px; }
-    .disclaimer h2 { font-size: 28px; margin: 0 0 12px; font-weight: normal; }
-    .disclaimer p { margin: 0; font-size: 18px; line-height: 1.5; color: #d8d4ea; }
-    svg { display: block; max-width: 100%; height: auto; }
-  </style>
+  <meta name="description" content="Things I made with AI, for fun.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1 class="title" data-letters>slop</h1>
+    <header class="top">
+      <h1 class="title" data-letters="slop" data-face="#FF5A4E">slop</h1>
+      <p class="tagline">Things I made with AI, for fun.</p>
+    </header>
 
-    <div class="specimen">
-      <div data-letters>ABCDEFGHIJKLM</div>
-      <div data-letters>NOPQRSTUVWXYZ</div>
-      <div class="digits" data-letters>0123456789 !?&amp;</div>
-    </div>
+    <aside class="note" aria-label="Disclaimer">
+      <svg class="note-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1E1B2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7.5v6"/><path d="M12 17h.01"/></svg>
+      <p><strong>Heads up: I'm not a developer.</strong> Everything here was made with AI, purely for fun. All projects are completely free, and I make no money from any of them.</p>
+    </aside>
 
-    <section class="disclaimer">
-      <h2 data-letters>Just for fun</h2>
-      <p>I am NOT a developer. Everything here is AI slop I made purely for fun. All projects are completely free and make no profit.</p>
+    <section class="grid" aria-label="Projects">
+      <article class="card" style="--accent: #FF5A4E">
+        <img class="cover" src="covers/city-drive.svg" alt="A magenta car carrying a parcel through a blocky city, with a police car close behind" width="640" height="400">
+        <div class="body">
+          <h2 class="name" data-letters="City Drive" data-face="#FF5A4E">City Drive</h2>
+          <p>Deliver parcels around a blocky city to pay off your debt. Smash too much and the police come after you. Everyone online shares the same city.</p>
+          <a class="play" href="https://anaydbcp.github.io/city-drive/">Play</a>
+        </div>
+      </article>
+
+      <article class="card" style="--accent: #FFC93C">
+        <img class="cover" src="covers/takraw.svg" alt="A player doing a scissor kick over the net in a temple courtyard" width="640" height="400">
+        <div class="body">
+          <h2 class="name" data-letters="Takraw" data-face="#FFC93C">Takraw</h2>
+          <p>Kick volleyball in a Thai temple courtyard. Set, spike, block and dig your way to 7 points against friends online or the computer.</p>
+          <a class="play" href="https://anaydbcp.github.io/takraw/">Play</a>
+        </div>
+      </article>
+
+      <article class="card" style="--accent: #3DD6B5">
+        <img class="cover" src="covers/boatrunners.svg" alt="A rower in a round basket boat off a green island, with a pirate ship near the shore" width="640" height="400">
+        <div class="body">
+          <h2 class="name" data-letters="Boatrunners" data-face="#3DD6B5">Boatrunners</h2>
+          <p>Row a round basket boat around an island off Vietnam, explore the village with friends, and keep an eye out for pirates.</p>
+          <a class="play" href="https://anaydbcp.github.io/boatrunners/">Play</a>
+        </div>
+      </article>
+
+      <article class="card" style="--accent: #7B8CFF">
+        <img class="cover" src="covers/lit-roadmap.svg" alt="A road winding out of an open book, with flags along the way" width="640" height="400">
+        <div class="body">
+          <h2 class="name" data-letters="Lit Roadmap" data-face="#7B8CFF">Lit Roadmap</h2>
+          <p>A study roadmap. Make an account to keep track of where you are.</p>
+          <a class="play" href="https://lit-roadmap.netlify.app/">Open</a>
+        </div>
+      </article>
     </section>
+
+    <footer class="foot">
+      Made with AI and a lot of trial and error. <a href="https://github.com/anaydbcp">More on GitHub</a>
+    </footer>
   </main>
   <script type="module" src="letters.js"></script>
 </body>

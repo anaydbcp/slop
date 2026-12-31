@@ -129,4 +129,7 @@ if (typeof document !== 'undefined') {
     });
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', draw); else draw();
+  // Sizes come from the CSS font size, which can change with the window width.
+  let wait;
+  addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(draw, 150); });
 }

@@ -1,0 +1,158 @@
+// Draws the cover pictures in covers/. Run: node tools/covers.mjs
+// Style: flat colours, 4px ink outlines, hard ink shadows offset down and right, no gradients.
+import { writeFileSync } from 'fs';
+
+const INK = '#1E1B2E', CREAM = '#FFF8EC', TOMATO = '#FF5A4E', SUN = '#FFC93C', MINT = '#3DD6B5', PERI = '#7B8CFF';
+const W = 640, H = 400, SW = 4, SH = 6;
+
+const attrs = (a) => Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ');
+const el = (tag, a) => `<${tag} ${attrs({ stroke: INK, 'stroke-width': SW, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', ...a })}/>`;
+// A shape with a hard shadow under it.
+const sh = (tag, a, d = SH) => el(tag, { ...a, fill: INK, transform: `translate(${d} ${d})${a.transform ? ' ' + a.transform : ''}` }) + el(tag, a);
+const g = (inner, t = '') => `<g${t ? ` transform="${t}"` : ''}>${inner}</g>`;
+const rect = (x, y, w, h, fill, extra = {}) => ({ x, y, width: w, height: h, fill, ...extra });
+const poly = (pts, fill, extra = {}) => ({ points: pts.map((p) => p.join(',')).join(' '), fill, ...extra });
+const circ = (cx, cy, r, fill, extra = {}) => ({ cx, cy, r, fill, ...extra });
+const path = (d, fill = 'none', extra = {}) => ({ d, fill, ...extra });
+const svg = (title, bg, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${title}"><rect width="${W}" height="${H}" fill="${bg}"/>${body}</svg>\n`;
+const sparkle = (x, y, s, fill = CREAM) => sh('path', path(`M${x} ${y - s} L${x + s * .3} ${y - s * .3} L${x + s} ${y} L${x + s * .3} ${y + s * .3} L${x} ${y + s} L${x - s * .3} ${y + s * .3} L${x - s} ${y} L${x - s * .3} ${y - s * .3} Z`, fill), 3);
+
+// ---------- City Drive: the magenta car with a parcel, police behind, arrows on the road ----------
+function cityDrive() {
+  const MAG = '#E84AD8', ROAD = '#3B3654';
+  let b = '';
+  // skyline
+  const blocks = [[18, 120, 70, 170, CREAM], [96, 70, 84, 220, PERI], [190, 140, 64, 150, SUN], [262, 40, 96, 250, CREAM], [368, 110, 72, 180, MINT], [448, 60, 92, 230, CREAM], [550, 130, 76, 160, PERI]];
+  for (const [x, y, w, h, c] of blocks) {
+    b += sh('rect', rect(x, y, w, h, c));
+    for (let wy = y + 16; wy < y + h - 24; wy += 26) for (let wx = x + 12; wx < x + w - 14; wx += 22) b += el('rect', rect(wx, wy, 10, 12, INK, { 'stroke-width': 0 }));
+  }
+  // road
+  b += el('rect', rect(-10, 268, W + 20, 150, ROAD));
+  for (let x = 10; x < W; x += 80) b += el('rect', rect(x, 330, 44, 8, CREAM, { 'stroke-width': 0 }));
+  // arrows on the road
+  for (const x of [516, 576]) b += sh('path', path(`M${x} 286 L${x + 40} 306 L${x} 326 L${x + 12} 306 Z`, SUN), 4);
+  // speed lines
+  for (const [y, x, l] of [[372, 150, 60], [386, 120, 50]]) b += el('path', path(`M${x} ${y} L${x + l} ${y}`, 'none', { 'stroke-width': 5, stroke: CREAM }));
+  // police car (behind, left)
+  b += g(sh('path', path('M0 330 L0 300 L22 292 L44 270 L104 270 L126 292 L152 298 L152 330 Z', CREAM)) +
+    el('path', path('M50 276 L98 276 L114 292 L36 292 Z', PERI)) + el('rect', rect(0, 304, 152, 10, INK, { 'stroke-width': 0 })) +
+    sh('rect', rect(62, 256, 14, 12, TOMATO), 3) + sh('rect', rect(76, 256, 14, 12, PERI), 3) +
+    sh('circle', circ(34, 332, 15, INK)) + el('circle', circ(34, 332, 5, CREAM)) + sh('circle', circ(122, 332, 15, INK)) + el('circle', circ(122, 332, 5, CREAM)), 'translate(-60 14) scale(.85)');
+  // the player's car
+  b += g(sh('path', path('M180 340 L180 300 L216 288 L250 254 L344 254 L380 288 L428 296 L428 340 Z', MAG)) +
+    el('path', path('M258 262 L300 262 L300 288 L230 288 Z', PERI)) + el('path', path('M310 262 L338 262 L364 288 L310 288 Z', PERI)) +
+    el('rect', rect(412, 304, 16, 12, SUN)) + el('rect', rect(180, 306, 12, 12, TOMATO)) +
+    // parcel on the roof
+    sh('rect', rect(268, 212, 64, 42, '#E8A95B')) + el('path', path('M300 212 L300 254', 'none', { stroke: INK, 'stroke-width': 4 })) +
+    sh('circle', circ(230, 342, 24, INK)) + el('circle', circ(230, 342, 9, CREAM)) +
+    sh('circle', circ(376, 342, 24, INK)) + el('circle', circ(376, 342, 9, CREAM)), 'translate(40 4)');
+  // a cone flying off
+  b += g(sh('path', path('M0 30 L14 0 L28 30 Z', '#FF9A3C')) + el('path', path('M7 16 L21 16', 'none', { stroke: CREAM, 'stroke-width': 4 })), 'translate(560 196) rotate(28)');
+  b += sparkle(600, 250, 12, SUN) + sparkle(520, 186, 9, CREAM);
+  return svg('City Drive cover: a magenta car carrying a parcel, a police car close behind', TOMATO, b);
+}
+
+// ---------- Takraw: a scissor kick over the net in a temple courtyard ----------
+function takraw() {
+  let b = '';
+  b += sh('circle', circ(520, 96, 54, CREAM));
+  // lantern string
+  b += el('path', path('M-10 40 Q 160 110 330 46 Q 480 110 650 40', 'none', { 'stroke-width': 3 }));
+  for (const [x, y, c] of [[60, 66, TOMATO], [130, 84, MINT], [200, 82, TOMATO], [270, 62, PERI], [390, 66, TOMATO], [460, 84, MINT], [540, 80, PERI], [610, 58, TOMATO]]) b += sh('rect', rect(x - 9, y, 18, 24, c, { rx: 6 }), 3);
+  // temple hall with layered roofs
+  b += sh('rect', rect(70, 210, 220, 80, CREAM));
+  for (let i = 0; i < 5; i++) b += el('rect', rect(92 + i * 40, 232, 16, 58, TOMATO, { 'stroke-width': 3 }));
+  b += sh('path', path('M50 214 L310 214 L262 170 L98 170 Z', TOMATO));
+  b += sh('path', path('M92 172 L268 172 L226 132 L134 132 Z', TOMATO));
+  b += el('path', path('M50 214 L36 196 M310 214 L324 196 M92 172 L78 154 M268 172 L282 154 M180 132 L180 104', 'none', { 'stroke-width': 5 }));
+  // chedi
+  b += g(sh('path', path('M0 120 L60 120 L54 104 Q 60 70 30 52 Q 0 70 6 104 Z', CREAM)) + sh('path', path('M24 54 L30 6 L36 54 Z', SUN), 3) + el('path', path('M10 104 L50 104', 'none')), 'translate(-20 160) scale(.9)');
+  b += g(sh('path', path('M0 120 L60 120 L54 104 Q 60 70 30 52 Q 0 70 6 104 Z', CREAM)) + sh('path', path('M24 54 L30 6 L36 54 Z', SUN), 3) + el('path', path('M10 104 L50 104', 'none')), 'translate(600 150) scale(1.3)');
+  // court floor
+  b += el('rect', rect(-10, 290, W + 20, 120, '#F2A93B'));
+  b += el('path', path('M-10 330 L650 330 M-10 372 L650 372', 'none', { stroke: '#D98E2A', 'stroke-width': 3 }));
+  // net
+  b += sh('rect', rect(330, 200, 10, 110, INK), 3) + sh('rect', rect(590, 200, 10, 110, INK), 3);
+  b += el('rect', rect(335, 206, 260, 40, 'none', { stroke: INK, 'stroke-width': 3 }));
+  for (let x = 351; x < 595; x += 16) b += el('path', path(`M${x} 206 L${x} 246`, 'none', { 'stroke-width': 2 }));
+  b += el('path', path('M335 226 L595 226', 'none', { 'stroke-width': 2 })) + el('rect', rect(333, 202, 264, 6, CREAM, { 'stroke-width': 3 }));
+  // player doing a scissor kick (mid-air, leaning back)
+  const limb = (d, c) => el('path', path(d, 'none', { stroke: INK, 'stroke-width': 20 })) + el('path', path(d, 'none', { stroke: c, 'stroke-width': 11 }));
+  b += g(
+    limb('M0 0 L-34 40', '#FBD7B0') + limb('M6 6 L60 -46', '#FBD7B0') + // legs: one kicking up
+    limb('M-2 -18 L-40 -50', '#FBD7B0') + limb('M-4 -14 L30 -6', '#FBD7B0') +
+    sh('rect', rect(-22, -46, 40, 52, MINT, { rx: 12, transform: 'rotate(-35)' }), 4) +
+    sh('circle', circ(-36, -66, 17, '#FBD7B0'), 4) + el('path', path('M-52 -72 Q -36 -92 -20 -72', INK)),
+    'translate(250 236)');
+  // ball
+  b += g(sh('circle', circ(0, 0, 22, '#E8C277')) + [[-8, -8], [8, -8], [0, 6], [-12, 8], [12, 8], [0, -16]].map(([x, y]) => el('circle', circ(x, y, 5, '#B98A3E', { 'stroke-width': 2.5 }))).join(''), 'translate(318 166)');
+  b += el('path', path('M296 196 Q 282 214 296 228', 'none', { stroke: CREAM, 'stroke-width': 5 }));
+  b += sparkle(352, 150, 10, CREAM) + sparkle(278, 136, 7, TOMATO);
+  // opponent jumping to block
+  b += g(limb('M0 0 L-6 46', '#C98E5E') + limb('M10 0 L18 44', '#C98E5E') + limb('M-6 -40 L-20 -86', '#C98E5E') + limb('M14 -40 L22 -86', '#C98E5E') +
+    sh('rect', rect(-14, -52, 36, 56, TOMATO, { rx: 12 }), 4) + sh('circle', circ(4, -70, 16, '#C98E5E'), 4), 'translate(470 238)');
+  return svg('Takraw cover: a player doing a scissor kick over the net in a temple courtyard', SUN, b);
+}
+
+// ---------- Boatrunners: a basket boat off a crater island, a pirate ship on the horizon ----------
+function boatrunners() {
+  const SEA = '#27B096', GREEN = '#8BD66B', TAR = '#2E2A2A';
+  let b = '';
+  b += sh('circle', circ(110, 78, 40, SUN));
+  for (const [x, y] of [[300, 60], [470, 40]]) b += sh('path', path(`M${x} ${y + 24} Q ${x} ${y} ${x + 26} ${y + 6} Q ${x + 44} ${y - 12} ${x + 64} ${y + 8} Q ${x + 90} ${y + 6} ${x + 88} ${y + 24} Z`, CREAM), 4);
+  // island: two craters
+  b += sh('path', path('M40 232 Q 90 150 140 150 L160 166 L180 150 Q 230 150 270 200 Q 300 160 340 160 L356 172 L372 160 Q 420 170 470 232 Z', GREEN));
+  // village houses on the shore
+  for (const [x, c] of [[120, CREAM], [160, TOMATO], [202, CREAM]]) b += sh('rect', rect(x, 206, 30, 26, c), 3) + sh('path', path(`M${x - 4} 208 L${x + 15} 192 L${x + 34} 208 Z`, TOMATO === c ? CREAM : TOMATO), 3);
+  // sea
+  b += el('rect', rect(-10, 232, W + 20, 180, SEA));
+  for (const [x, y] of [[40, 262], [200, 290], [420, 270], [540, 320], [90, 350], [300, 372]]) b += el('path', path(`M${x} ${y} q 12 -8 24 0 t 24 0 t 24 0`, 'none', { stroke: CREAM, 'stroke-width': 4 }));
+  // pirate ship far away
+  b += g(sh('path', path('M0 30 L90 30 L78 48 L12 48 Z', '#8A5A3C'), 3) + el('path', path('M44 30 L44 -36', 'none')) +
+    sh('path', path('M48 -30 L84 -4 L48 20 Z', CREAM), 3) + sh('path', path('M40 -24 L10 6 L40 20 Z', CREAM), 3) + sh('rect', rect(44, -52, 24, 14, INK), 2) +
+    el('circle', circ(56, -45, 3, CREAM, { 'stroke-width': 0 })), 'translate(80 236) scale(.7)');
+  // basket boat
+  b += g(
+    sh('path', path('M-110 0 Q -100 70 0 74 Q 100 70 110 0 Z', TAR)) +
+    [-80, -50, -20, 10, 40, 70].map((x) => el('path', path(`M${x} 8 Q ${x + 6} 40 ${x + 10} 64`, 'none', { stroke: '#5A4A3A', 'stroke-width': 3 }))).join('') +
+    sh('rect', rect(-116, -10, 232, 18, '#D9AE6B', { rx: 9 }), 4) +
+    // rower: body, conical hat, paddle
+    el('path', path('M40 -120 L-10 60', 'none', { stroke: INK, 'stroke-width': 12 })) + el('path', path('M40 -120 L-10 60', 'none', { stroke: '#C9935A', 'stroke-width': 5 })) +
+    sh('rect', rect(-26, -74, 48, 66, PERI, { rx: 14 }), 4) +
+    sh('circle', circ(-2, -88, 16, '#F0C08E'), 4) +
+    sh('path', path('M-50 -92 L-2 -132 L46 -92 Z', '#F4E2B0'), 4) +
+    el('path', path('M22 -50 L36 -84', 'none', { stroke: INK, 'stroke-width': 12 })) + el('path', path('M22 -50 L36 -84', 'none', { stroke: '#F0C08E', 'stroke-width': 5 })),
+    'translate(360 300)');
+  b += el('path', path('M120 330 q 14 10 28 0 M360 336 q 14 10 28 0', 'none', { stroke: CREAM, 'stroke-width': 4 }));
+  b += sparkle(600, 120, 10, CREAM) + sparkle(400, 110, 7, SUN);
+  return svg('Boatrunners cover: a rower in a round basket boat off a crater island, a pirate ship on the horizon', MINT, b);
+}
+
+// ---------- Lit roadmap: a road winding out of an open book, with flags along it ----------
+function litRoadmap() {
+  const ROAD = '#3B3654';
+  let b = '';
+  for (const [x, y] of [[60, 70], [450, 50]]) b += sh('path', path(`M${x} ${y + 24} Q ${x} ${y} ${x + 26} ${y + 6} Q ${x + 44} ${y - 12} ${x + 64} ${y + 8} Q ${x + 90} ${y + 6} ${x + 88} ${y + 24} Z`, CREAM), 4);
+  // road out of the book
+  const road = 'M320 300 C 200 270 160 230 250 196 C 360 160 470 170 430 120 C 400 84 330 92 352 50';
+  b += el('path', path(road, 'none', { stroke: INK, 'stroke-width': 54, transform: 'translate(6 6)' })) + el('path', path(road, 'none', { stroke: INK, 'stroke-width': 54 })) +
+    el('path', path(road, 'none', { stroke: ROAD, 'stroke-width': 46 })) + el('path', path(road, 'none', { stroke: SUN, 'stroke-width': 4, 'stroke-dasharray': '14 14' }));
+  // open book
+  b += sh('path', path('M320 300 Q 250 270 150 282 L150 372 Q 250 362 320 390 Q 390 362 490 372 L490 282 Q 390 270 320 300 Z', CREAM));
+  b += el('path', path('M320 300 L320 390', 'none'));
+  for (let i = 0; i < 4; i++) b += el('path', path(`M176 ${304 + i * 16} Q 240 ${298 + i * 16} 300 ${312 + i * 16} M340 ${312 + i * 16} Q 400 ${298 + i * 16} 464 ${304 + i * 16}`, 'none', { 'stroke-width': 3 }));
+  // flags along the road
+  const flag = (x, y, c) => el('path', path(`M${x} ${y} L${x} ${y - 46}`, 'none', { 'stroke-width': 5 })) + sh('path', path(`M${x} ${y - 46} L${x + 34} ${y - 36} L${x} ${y - 24} Z`, c), 3) + sh('circle', circ(x, y, 6, INK), 2);
+  b += flag(212, 228, TOMATO) + flag(420, 176, MINT) + flag(330, 112, SUN);
+  // star at the end
+  b += g(sh('path', path('M0 -26 L8 -8 L28 -8 L12 4 L18 24 L0 12 L-18 24 L-12 4 L-28 -8 L-8 -8 Z', SUN)), 'translate(356 40)');
+  b += sparkle(520, 230, 10, CREAM) + sparkle(110, 200, 8, SUN);
+  return svg('Lit roadmap cover: a road winding out of an open book, with flags along the way', PERI, b);
+}
+
+writeFileSync(new URL('../covers/city-drive.svg', import.meta.url), cityDrive());
+writeFileSync(new URL('../covers/takraw.svg', import.meta.url), takraw());
+writeFileSync(new URL('../covers/boatrunners.svg', import.meta.url), boatrunners());
+writeFileSync(new URL('../covers/lit-roadmap.svg', import.meta.url), litRoadmap());
+console.log('covers written');
