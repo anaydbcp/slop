@@ -265,6 +265,7 @@ const card = (p) => `      <a class="card" href="${p.slug}/" style="--accent: ${
   });
   const cards = ORDER.map((s) => card(bySlug[s])).join('\n\n');
   const out = html.replace(/(<section class="grid" aria-label="Projects">)[\s\S]*?(\n    <\/section>)/, `$1\n${cards}$2`)
+    .replace(/(<span class="count-num" data-letters=")\d+(" data-face="[^"]*">)\d+/, `$1${ORDER.length}$2${ORDER.length}`)
     .replace(/href="style\.css(\?v=\w+)?"/, `href="style.css?v=${CSS_V}"`).replace(/src="letters\.js(\?v=\w+)?"/, `src="letters.js?v=${JS_V}"`);
   if (out === html && !html.includes(cards)) throw new Error('could not find the project grid in index.html');
   writeFileSync(home, out);
