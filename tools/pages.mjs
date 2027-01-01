@@ -5,6 +5,21 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 export const PROJECTS = [
   {
+    slug: 'restaurant', name: 'Restaurant', accent: '#3DD6B5', verb: 'Play', url: 'https://anaydbcp.github.io/restaurant/',
+    alt: 'A rabbit chef with a knife behind a sushi conveyor belt, next to a steaming bowl of ramen',
+    blurb: 'Run a sushi kitchen with up to three friends. Make nigiri, rolls and ramen, and see how many nights you can last.',
+    about: [
+      'A co-op cooking game for one to four players in the browser. Open a restaurant, send friends the invite link, and pick a rabbit or a panda to play as.',
+      'Ring the front bell to start a night. Grab fish, rice and nori from the fridges, slice them on the chopping boards, cook noodles in the pots, and serve each dish to the guest who ordered it, at the bar or on the conveyor belt. Dirty plates need washing too.',
+      'Guests lose patience, pots burn and catch fire, and the belt breaks down. You lose a heart for a wrong dish, an angry guest or a fire that spreads. Every night brings more guests, and quicker service means bigger tips.',
+    ],
+    credits: [
+      ['3D models', 'The kitchen, food, rabbits and panda come from the <a href="https://quaternius.com/packs/sushirestaurantkit.html">Sushi Restaurant Kit</a> by Quaternius. Free to use (CC0). The conveyor belt is built in code.'],
+      ['Sound', 'Made in code. No sound files.'],
+      ['Built with', '<a href="https://threejs.org">three.js</a> and <a href="https://peerjs.com">PeerJS</a> for online play, with no game server.'],
+    ],
+  },
+  {
     slug: 'city-drive', name: 'City Drive', accent: '#FF5A4E', verb: 'Play', url: 'https://anaydbcp.github.io/city-drive/',
     alt: 'A magenta car carrying a parcel through a blocky city, with a police car close behind',
     blurb: 'Deliver parcels around a blocky city to pay off your debt. Smash too much and the police come after you. Everyone online shares the same city.',
@@ -209,7 +224,7 @@ for (const p of PROJECTS) {
 // Homepage cards, newest project first (by when each GitHub repo was created;
 // Mission Control by the commit that added it, since its repo is older).
 // Lit Roadmap and Impromptu Drills have no repo to date them, so they go last.
-export const ORDER = ['sci-fi-shooter', 'memorizer', 'city-drive', 'halo', 'boatrunners', 'takraw', 'mission-control', 'notchbeat', 'wordless', 'lit-roadmap', 'impromptu-drills'];
+export const ORDER = ['restaurant', 'sci-fi-shooter', 'memorizer', 'city-drive', 'halo', 'boatrunners', 'takraw', 'mission-control', 'notchbeat', 'wordless', 'lit-roadmap', 'impromptu-drills'];
 const card = (p) => `      <a class="card" href="${p.slug}/" style="--accent: ${p.accent}">
         <img class="cover" src="covers/${p.slug}.svg" alt="${esc(p.alt)}" width="640" height="400">
         <div class="body">

@@ -345,6 +345,48 @@ function missionControl() {
   return svg('Mission Control cover: a chat window beside a live dashboard of progress bars, agent rows and usage limits', SUN, b);
 }
 
+function restaurant() {
+  const WOOD = '#C98D55', BELT = '#2B363B', RICE = '#FFFFFF', SALMON = '#FF8A5B', PINK = '#F7A1BC';
+  let b = '';
+  // hearts left
+  const heart = (x, y) => sh('path', path(`M${x} ${y + 6} C${x} ${y - 4} ${x + 14} ${y - 4} ${x + 14} ${y + 6} C${x + 14} ${y - 4} ${x + 28} ${y - 4} ${x + 28} ${y + 6} C${x + 28} ${y + 16} ${x + 14} ${y + 24} ${x + 14} ${y + 28} C${x + 14} ${y + 24} ${x} ${y + 16} ${x} ${y + 6} Z`, TOMATO), 3);
+  b += heart(36, 30) + heart(76, 30) + heart(116, 30);
+  // rabbit chef behind the counter
+  const ear = (cx, rot) => g(sh('ellipse', { cx: 0, cy: 0, rx: 15, ry: 40, fill: CREAM }, 4) + el('ellipse', { cx: 0, cy: 4, rx: 7, ry: 26, fill: PINK, 'stroke-width': 0 }), `translate(${cx} 66) rotate(${rot})`);
+  b += ear(228, -12) + ear(274, 12);
+  b += sh('rect', rect(200, 158, 100, 100, CREAM, { rx: 30 }));
+  b += el('path', path('M232 160 L250 190 L268 160', 'none'));
+  b += sh('circle', circ(250, 122, 46, CREAM));
+  b += el('path', path('M206 100 Q250 80 294 100 L292 112 Q250 94 208 112 Z', TOMATO));
+  b += el('circle', circ(234, 124, 5, INK, { 'stroke-width': 0 })) + el('circle', circ(266, 124, 5, INK, { 'stroke-width': 0 }));
+  b += el('circle', circ(224, 140, 7, PINK, { 'stroke-width': 0 })) + el('circle', circ(276, 140, 7, PINK, { 'stroke-width': 0 }));
+  b += el('path', path('M244 140 Q250 146 256 140', 'none', { 'stroke-width': 3 }));
+  // knife raised in the right paw
+  b += sh('path', path('M306 122 L318 60 Q324 54 328 62 L320 128 Z', '#DDE3EA'), 4);
+  b += sh('rect', rect(300, 126, 24, 34, '#7D4E2C', { rx: 6 }), 4);
+  b += sh('circle', circ(308, 166, 15, CREAM), 4);
+  // ramen bowl with steam
+  b += el('path', path('M430 140 q-10 -18 0 -34 q10 -16 0 -34 M466 140 q-10 -18 0 -34 q10 -16 0 -34 M502 140 q-10 -18 0 -34 q10 -16 0 -34', 'none', { stroke: CREAM, 'stroke-width': 6 }));
+  b += sh('path', path('M396 160 L536 160 Q530 222 466 222 Q402 222 396 160 Z', TOMATO));
+  b += el('path', path('M404 186 L528 186', 'none', { stroke: CREAM, 'stroke-width': 6 }));
+  b += el('ellipse', { cx: 466, cy: 160, rx: 70, ry: 12, fill: SUN });
+  b += el('rect', rect(474, 144, 52, 26, '#1E3B2E', { rx: 4, transform: 'rotate(-18 500 157)' }));
+  // the conveyor counter
+  b += sh('rect', rect(36, 228, 568, 150, WOOD, { rx: 75 }));
+  b += el('rect', rect(58, 246, 524, 114, BELT, { rx: 57 }));
+  b += sh('rect', rect(128, 294, 384, 18, WOOD, { rx: 9 }), 3);
+  for (let x = 130; x <= 510; x += 28) b += el('path', path(`M${x} 250 L${x} 290 M${x + 14} 316 L${x + 14} 356`, 'none', { stroke: '#3E4B52', 'stroke-width': 3 }));
+  // plates going round
+  const plate = (x, y, food) => sh('ellipse', { cx: x, cy: y, rx: 32, ry: 17, fill: CREAM }, 4) + food(x, y - 4);
+  const nigiri = (x, y) => el('ellipse', { cx: x, cy: y + 2, rx: 18, ry: 8, fill: RICE, 'stroke-width': 3 }) + el('path', path(`M${x - 20} ${y - 2} Q${x} ${y - 16} ${x + 20} ${y - 2} Q${x} ${y + 2} ${x - 20} ${y - 2} Z`, SALMON, { 'stroke-width': 3 })) + el('path', path(`M${x - 8} ${y - 8} L${x - 4} ${y - 2} M${x + 4} ${y - 9} L${x + 8} ${y - 3}`, 'none', { stroke: CREAM, 'stroke-width': 2 }));
+  const roll = (x, y) => [-11, 11].map((d) => el('circle', circ(x + d, y, 10, '#1E3B2E', { 'stroke-width': 3 })) + el('circle', circ(x + d, y, 6, RICE, { 'stroke-width': 0 })) + el('circle', circ(x + d, y, 3, SALMON, { 'stroke-width': 0 }))).join('');
+  const onigiri = (x, y) => el('path', path(`M${x} ${y - 14} Q${x + 18} ${y + 8} ${x + 14} ${y + 8} L${x - 14} ${y + 8} Q${x - 18} ${y + 8} ${x} ${y - 14} Z`, RICE, { 'stroke-width': 3 })) + el('rect', rect(x - 8, y - 2, 16, 10, '#1E3B2E', { 'stroke-width': 0 }));
+  b += plate(160, 270, nigiri) + plate(300, 270, roll) + plate(450, 270, onigiri);
+  b += plate(210, 334, roll) + plate(360, 334, nigiri) + plate(500, 334, nigiri);
+  b += sparkle(590, 40, 10, CREAM) + sparkle(370, 60, 7, SUN) + sparkle(160, 120, 8, CREAM);
+  return svg('Restaurant cover: a rabbit chef with a knife behind a sushi conveyor belt, next to a steaming bowl of ramen', MINT, b);
+}
+
 writeFileSync(new URL('../covers/city-drive.svg', import.meta.url), cityDrive());
 writeFileSync(new URL('../covers/takraw.svg', import.meta.url), takraw());
 writeFileSync(new URL('../covers/boatrunners.svg', import.meta.url), boatrunners());
@@ -357,3 +399,4 @@ writeFileSync(new URL('../covers/halo.svg', import.meta.url), halo());
 writeFileSync(new URL('../covers/notchbeat.svg', import.meta.url), notchBeat());
 writeFileSync(new URL('../covers/mission-control.svg', import.meta.url), missionControl());
 console.log('covers written');
+writeFileSync(new URL('../covers/restaurant.svg', import.meta.url), restaurant());
