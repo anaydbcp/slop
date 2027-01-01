@@ -1,4 +1,5 @@
 // Writes one page per project (<slug>/index.html) from the list below. Run: node tools/pages.mjs
+import { createHash } from 'crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'fs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -180,6 +181,8 @@ export const PROJECTS = [
   },
 ];
 
+const ver = (f) => createHash('sha1').update(readFileSync(new URL(`../${f}`, import.meta.url))).digest('hex').slice(0, 8);
+const CSS_V = ver('style.css'), JS_V = ver('letters.js');
 const button = (p) => p.url ? `<a class="play" href="${p.url}">${p.verb === 'Get the code' ? 'Get the code on GitHub' : `${p.verb} ${esc(p.name)}`}</a>` : '';
 const neighbour = (p, label) => `<a class="next-card" href="../${p.slug}/" style="--accent: ${p.accent}">
         <img src="../covers/${p.slug}.svg" alt="" width="640" height="400" loading="lazy">
@@ -196,7 +199,7 @@ const page = (p, prev, next) => `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=${CSS_V}">
 </head>
 <body>
   <main class="project" style="--accent: ${p.accent}">
@@ -231,7 +234,7 @@ const page = (p, prev, next) => `<!DOCTYPE html>
     </nav>
     <footer class="foot">Made with AI and a lot of trial and error. <a href="../">Back to all the slop</a></footer>
   </main>
-  <script type="module" src="../letters.js"></script>
+  <script type="module" src="../letters.js?v=${JS_V}"></script>
 </body>
 </html>
 `;
@@ -261,7 +264,8 @@ const card = (p) => `      <a class="card" href="${p.slug}/" style="--accent: ${
     writeFileSync(new URL('index.html', dir), page(p, bySlug[ORDER[(i - 1 + n) % n]], bySlug[ORDER[(i + 1) % n]]));
   });
   const cards = ORDER.map((s) => card(bySlug[s])).join('\n\n');
-  const out = html.replace(/(<section class="grid" aria-label="Projects">)[\s\S]*?(\n    <\/section>)/, `$1\n${cards}$2`);
+  const out = html.replace(/(<section class="grid" aria-label="Projects">)[\s\S]*?(\n    <\/section>)/, `$1\n${cards}$2`)
+    .replace(/href="style\.css(\?v=\w+)?"/, `href="style.css?v=${CSS_V}"`).replace(/src="letters\.js(\?v=\w+)?"/, `src="letters.js?v=${JS_V}"`);
   if (out === html && !html.includes(cards)) throw new Error('could not find the project grid in index.html');
   writeFileSync(home, out);
 }
