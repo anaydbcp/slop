@@ -269,6 +269,29 @@ function scifiShooter() {
   return svg('Sci-Fi Shooter cover: floating neon rooftops at night, a rival mid-dash in your crosshair, and your gun in the corner', PERI, b);
 }
 
+// ---------- Halo: a browser window with tabs down the side and a command bar, under its ring icon ----------
+function halo() {
+  let b = '';
+  // browser window
+  b += g(sh('rect', rect(0, 0, 460, 280, CREAM, { rx: 14 })) +
+    // sidebar
+    el('path', path('M14 0 L130 0 L130 280 L14 280 Q0 280 0 266 L0 14 Q0 0 14 0 Z', '#E9E1D2')) +
+    [[20, TOMATO], [38, SUN], [56, MINT]].map(([x, c]) => el('circle', circ(x, 20, 6, c, { 'stroke-width': 2.5 }))).join('') +
+    el('path', path('M78 20 L90 20 M84 14 L78 20 L84 26 M100 20 L112 20 M106 14 L112 20 L106 26', 'none', { 'stroke-width': 3 })) +
+    [0, 1, 2, 3].map((i) => el('rect', rect(14, 46 + i * 40, 102, 28, i === 1 ? PERI : CREAM, { rx: 8, 'stroke-width': 3 })) +
+      el('circle', circ(30, 60 + i * 40, 6, INK, { 'stroke-width': 0 })) + el('rect', rect(42, 56 + i * 40, 56 - i * 6, 8, INK, { rx: 3, 'stroke-width': 0 }))).join('') +
+    el('rect', rect(14, 230, 102, 30, 'none', { rx: 8, 'stroke-width': 3, 'stroke-dasharray': '6 6' })) + el('path', path('M58 245 L72 245 M65 238 L65 252', 'none', { 'stroke-width': 3 })) +
+    // command bar on the new tab page
+    sh('rect', rect(160, 118, 270, 46, '#FFFFFF', { rx: 23 }), 4) +
+    el('circle', circ(186, 141, 8, 'none', { 'stroke-width': 3 })) + el('path', path('M192 147 L198 153', 'none', { 'stroke-width': 3 })) +
+    el('rect', rect(210, 136, 150, 10, '#B7B3CC', { rx: 4, 'stroke-width': 0 })) + el('rect', rect(364, 130, 3, 22, INK, { 'stroke-width': 0 })), 'translate(60 80)');
+  // the ring icon floating above, with a glow ring
+  b += el('circle', circ(520, 80, 52, 'none', { stroke: CREAM, 'stroke-width': 4, 'stroke-dasharray': '4 10' }));
+  b += g(el('circle', circ(SH, SH, 34, 'none', { stroke: INK, 'stroke-width': 18 })) + el('circle', circ(0, 0, 34, 'none', { stroke: INK, 'stroke-width': 22 })) + el('circle', circ(0, 0, 34, 'none', { stroke: SUN, 'stroke-width': 12 })), 'translate(520 80)');
+  b += sparkle(440, 40, 10, CREAM) + sparkle(600, 170, 8, SUN) + sparkle(40, 50, 8, CREAM);
+  return svg('Halo cover: a browser window with its tabs down the left side and a search bar in the middle, under a glowing ring', PERI, b);
+}
+
 writeFileSync(new URL('../covers/city-drive.svg', import.meta.url), cityDrive());
 writeFileSync(new URL('../covers/takraw.svg', import.meta.url), takraw());
 writeFileSync(new URL('../covers/boatrunners.svg', import.meta.url), boatrunners());
@@ -277,4 +300,5 @@ writeFileSync(new URL('../covers/memorizer.svg', import.meta.url), memorizer());
 writeFileSync(new URL('../covers/impromptu-drills.svg', import.meta.url), impromptu());
 writeFileSync(new URL('../covers/wordless.svg', import.meta.url), wordless());
 writeFileSync(new URL('../covers/sci-fi-shooter.svg', import.meta.url), scifiShooter());
+writeFileSync(new URL('../covers/halo.svg', import.meta.url), halo());
 console.log('covers written');

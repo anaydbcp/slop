@@ -117,6 +117,20 @@ export const PROJECTS = [
       ['Built with', '<a href="https://threejs.org">three.js</a>.'],
     ],
   },
+  {
+    slug: 'halo', name: 'Halo', accent: '#7B8CFF',
+    alt: 'A browser window with its tabs down the left side and a search bar in the middle, under a glowing ring',
+    blurb: 'A simple web browser for the Mac, with its tabs down the side and one bar for searching or typing an address.',
+    about: [
+      'A simple web browser for the Mac, built on the same engine as Chrome.',
+      'Tabs sit in a sidebar down the left that folds away when you want more room. A new tab opens to a single bar where you search or type an address, with the usual shortcuts for new, closed and reopened tabs.',
+      'It is a personal project, so there is nothing to download here.',
+    ],
+    credits: [
+      ['Art and sound', 'None. The ring icon is drawn by a script in the project.'],
+      ['Built with', 'Electron and TypeScript.'],
+    ],
+  },
 ];
 
 const page = (p) => `<!DOCTYPE html>
@@ -138,7 +152,7 @@ const page = (p) => `<!DOCTYPE html>
     <img class="hero" src="../covers/${p.slug}.svg" alt="${esc(p.alt)}" width="640" height="400">
     <section class="about">
       ${p.about.map((t) => `<p>${esc(t)}</p>`).join('\n      ')}
-      <a class="play" href="${p.url}">${p.verb === 'Get the code' ? 'Get the code on GitHub' : `${p.verb} ${esc(p.name)}`}</a>
+      ${p.url ? `<a class="play" href="${p.url}">${p.verb === 'Get the code' ? 'Get the code on GitHub' : `${p.verb} ${esc(p.name)}`}</a>` : ''}
     </section>
     <section class="credits" aria-labelledby="credits">
       <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
@@ -161,7 +175,7 @@ for (const p of PROJECTS) {
 
 // Homepage cards, newest project first (by when each GitHub repo was created).
 // Lit Roadmap and Impromptu Drills have no repo to date them, so they go last.
-export const ORDER = ['sci-fi-shooter', 'memorizer', 'city-drive', 'boatrunners', 'takraw', 'wordless', 'lit-roadmap', 'impromptu-drills'];
+export const ORDER = ['sci-fi-shooter', 'memorizer', 'city-drive', 'halo', 'boatrunners', 'takraw', 'wordless', 'lit-roadmap', 'impromptu-drills'];
 const card = (p) => `      <a class="card" href="${p.slug}/" style="--accent: ${p.accent}">
         <img class="cover" src="covers/${p.slug}.svg" alt="${esc(p.alt)}" width="640" height="400">
         <div class="body">
