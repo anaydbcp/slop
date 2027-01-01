@@ -1,5 +1,5 @@
 // Writes one page per project (<slug>/index.html) from the list below. Run: node tools/pages.mjs
-import { mkdirSync, writeFileSync } from 'fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'fs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -101,6 +101,22 @@ export const PROJECTS = [
       ['Built with', '<a href="https://textual.textualize.io">Textual</a>, by Textualize.'],
     ],
   },
+  {
+    slug: 'sci-fi-shooter', name: 'Sci-Fi Shooter', accent: '#7B8CFF', verb: 'Play', url: 'https://anaydbcp.github.io/scifi-shooter/',
+    alt: 'Floating neon rooftops at night, a rival mid-dash in your crosshair, and your gun in the corner',
+    blurb: 'A fast first-person shooter on floating neon rooftops. Free-for-all or team deathmatch, online or against bots.',
+    about: [
+      'A fast first-person shooter across floating neon rooftops. Play free-for-all or team deathmatch, online with other people or offline against bots.',
+      'You get a sniper, a pistol and a knife. Jump, and jump again in the air, climb onto crates and ledges, and dash on the ground or mid-air. Falling off kills you, so watch the edges.',
+      'Kills earn style points: chain tricks to climb from Dusty all the way to SSSingularity. It is just for show and does not count toward the score. The knife can parry, and a good parry stuns whoever swung.',
+    ],
+    credits: [
+      ['3D models', 'By <a href="https://quaternius.com">Quaternius</a>: Universal Animation Library (the character and animations), Sci-Fi Modular Guns and the Cyberpunk Game Kit (the rooftops). Free to use (CC0).'],
+      ['Sound', 'From <a href="https://opengameart.org">OpenGameArt</a>: sci-fi, interface, RPG and digital sounds by Kenney, sound effects by rubberduck, gun reloads by SpringySpringo, a heartbeat by bart, ambience by Fun Gi Development and the menu music by HaelDB. Free to use (CC0).'],
+      ['Font', '<a href="https://fonts.google.com/specimen/Tektur">Tektur</a>, under the SIL Open Font License.'],
+      ['Built with', '<a href="https://threejs.org">three.js</a>.'],
+    ],
+  },
 ];
 
 const page = (p) => `<!DOCTYPE html>
@@ -141,5 +157,27 @@ for (const p of PROJECTS) {
   const dir = new URL(`../${p.slug}/`, import.meta.url);
   mkdirSync(dir, { recursive: true });
   writeFileSync(new URL('index.html', dir), page(p));
+}
+
+// Homepage cards, newest project first (by when each GitHub repo was created).
+// Lit Roadmap and Impromptu Drills have no repo to date them, so they go last.
+export const ORDER = ['sci-fi-shooter', 'memorizer', 'city-drive', 'boatrunners', 'takraw', 'wordless', 'lit-roadmap', 'impromptu-drills'];
+const card = (p) => `      <a class="card" href="${p.slug}/" style="--accent: ${p.accent}">
+        <img class="cover" src="covers/${p.slug}.svg" alt="${esc(p.alt)}" width="640" height="400">
+        <div class="body">
+          <h2 class="name" data-letters="${esc(p.name)}" data-face="${p.accent}">${esc(p.name)}</h2>
+          <p>${esc(p.blurb)}</p>
+          <span class="more">See more</span>
+        </div>
+      </a>`;
+{
+  const home = new URL('../index.html', import.meta.url);
+  const html = readFileSync(home, 'utf8');
+  const bySlug = Object.fromEntries(PROJECTS.map((p) => [p.slug, p]));
+  if (ORDER.length !== PROJECTS.length || ORDER.some((s) => !bySlug[s])) throw new Error('ORDER must list every project once');
+  const cards = ORDER.map((s) => card(bySlug[s])).join('\n\n');
+  const out = html.replace(/(<section class="grid" aria-label="Projects">)[\s\S]*?(\n    <\/section>)/, `$1\n${cards}$2`);
+  if (out === html && !html.includes(cards)) throw new Error('could not find the project grid in index.html');
+  writeFileSync(home, out);
 }
 console.log('pages written');

@@ -240,6 +240,35 @@ function wordless() {
   return svg('Wordless cover: a terminal text editor with a live preview, sharing a file with a second laptop', MINT, b);
 }
 
+// ---------- Sci-Fi Shooter: floating neon rooftops at night, a rival mid-dash, your gun and crosshair ----------
+function scifiShooter() {
+  const NIGHT = '#3A3F8F', PINK = '#FF5FA8';
+  let b = '';
+  // far skyline
+  for (const [x, w, h] of [[0, 60, 120], [70, 50, 170], [130, 70, 100], [210, 44, 150], [262, 80, 120], [350, 56, 180], [414, 70, 110], [492, 60, 160], [560, 80, 130]])
+    b += el('rect', rect(x, 400 - h, w, h, NIGHT, { 'stroke-width': 0 })) + el('rect', rect(x + 10, 400 - h + 14, w - 20, 4, MINT, { 'stroke-width': 0, opacity: .5 }));
+  // stars
+  for (const [x, y] of [[40, 40], [150, 70], [300, 30], [420, 60], [590, 36], [520, 110]]) b += el('circle', circ(x, y, 2.5, CREAM, { 'stroke-width': 0 }));
+  // floating rooftop slabs with neon edges
+  const slab = (x, y, w, c) => sh('path', path(`M${x} ${y} L${x + w} ${y} L${x + w - 14} ${y + 26} L${x + 14} ${y + 26} Z`, '#2E2A44')) + el('rect', rect(x + 4, y - 6, w - 8, 8, c, { rx: 3 }));
+  b += slab(40, 250, 200, MINT) + slab(300, 170, 170, PINK) + slab(470, 280, 150, SUN);
+  // crates on a slab
+  b += sh('rect', rect(70, 208, 40, 36, '#8B8FBF'), 4) + el('path', path('M70 208 L110 244 M110 208 L70 244', 'none', { 'stroke-width': 3 }));
+  // rival mid-air dash
+  b += g(el('path', path('M-70 -6 L-20 -6 M-84 10 L-24 10 M-64 26 L-22 26', 'none', { stroke: CREAM, 'stroke-width': 5 })) +
+    sh('rect', rect(-16, -20, 32, 44, TOMATO, { rx: 10 }), 4) + sh('rect', rect(-14, -50, 28, 28, CREAM, { rx: 8 }), 4) +
+    el('rect', rect(-8, -42, 20, 8, MINT, { rx: 3, 'stroke-width': 3 })) +
+    el('path', path('M-10 24 L-22 46 M10 24 L18 46', 'none', { 'stroke-width': 9 })), 'translate(380 118) rotate(-10)');
+  // crosshair on the rival
+  b += g(el('circle', circ(0, 0, 22, 'none', { stroke: CREAM, 'stroke-width': 4 })) + el('path', path('M0 -34 L0 -14 M0 14 L0 34 M-34 0 L-14 0 M14 0 L34 0', 'none', { stroke: CREAM, 'stroke-width': 4 })), 'translate(380 112)');
+  // first-person gun, bottom right
+  b += g(sh('path', path('M0 60 L40 0 L200 -30 L230 -10 L190 40 L120 60 L110 110 L40 110 Z', '#5A5F99')) +
+    sh('path', path('M60 20 L190 -6 L200 6 L70 34 Z', MINT), 3) + el('rect', rect(150, -52, 60, 18, '#2E2A44', { rx: 4, transform: 'rotate(-10 180 -43)' })) +
+    el('circle', circ(212, -16, 6, PINK, { 'stroke-width': 3 })), 'translate(400 300)');
+  b += sparkle(250, 110, 10, PINK) + sparkle(560, 200, 8, CREAM);
+  return svg('Sci-Fi Shooter cover: floating neon rooftops at night, a rival mid-dash in your crosshair, and your gun in the corner', PERI, b);
+}
+
 writeFileSync(new URL('../covers/city-drive.svg', import.meta.url), cityDrive());
 writeFileSync(new URL('../covers/takraw.svg', import.meta.url), takraw());
 writeFileSync(new URL('../covers/boatrunners.svg', import.meta.url), boatrunners());
@@ -247,4 +276,5 @@ writeFileSync(new URL('../covers/lit-roadmap.svg', import.meta.url), litRoadmap(
 writeFileSync(new URL('../covers/memorizer.svg', import.meta.url), memorizer());
 writeFileSync(new URL('../covers/impromptu-drills.svg', import.meta.url), impromptu());
 writeFileSync(new URL('../covers/wordless.svg', import.meta.url), wordless());
+writeFileSync(new URL('../covers/sci-fi-shooter.svg', import.meta.url), scifiShooter());
 console.log('covers written');
