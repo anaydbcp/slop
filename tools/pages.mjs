@@ -58,6 +58,21 @@ export const PROJECTS = [
     about: ['A study roadmap. Make an account to keep track of where you are.'],
     credits: [['Credits', 'Not listed yet.']],
   },
+  {
+    slug: 'memorizer', name: 'Memorizer', accent: '#FF5A4E', verb: 'Open', url: 'https://anaydbcp.github.io/memorizer/',
+    alt: 'A script whose words fade away line by line, beside a microphone and a row of keys',
+    blurb: 'Learn a speech, poem or script by heart. Paste it in, then let the words fade away until you can type it all from memory.',
+    about: [
+      'Paste in a speech, poem or script, and blank lines split it into sections.',
+      'Read it through, then let Fade hide more and more of the words. Drill has you type just the first letter of each word. Recall has you type the whole thing from memory, shows every mistake, and then has you retype each line you missed until you get it right a few times in a row.',
+      'If you type in steno, Chords shows the keys for the next word, taken from Plover\u2019s dictionary.',
+    ],
+    credits: [
+      ['Art and sound', 'None. Everything on screen is drawn in code.'],
+      ['Font', '<a href="https://fonts.google.com/specimen/Newsreader">Newsreader</a>, from Google Fonts.'],
+      ['Steno chords', 'From the default dictionary of <a href="https://www.openstenoproject.org/plover/">Plover</a>, the free steno program by the Open Steno Project.'],
+    ],
+  },
 ];
 
 const page = (p) => `<!DOCTYPE html>

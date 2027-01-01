@@ -151,8 +151,38 @@ function litRoadmap() {
   return svg('Lit roadmap cover: a road winding out of an open book, with flags along the way', PERI, b);
 }
 
+// ---------- Memorizer: a script whose words fade away line by line, a microphone, and steno keys ----------
+function memorizer() {
+  let b = '';
+  // spotlight
+  b += el('path', path('M470 0 L560 0 L660 400 L350 400 Z', '#FF8A80', { 'stroke-width': 0 }));
+  // the script page
+  b += g(sh('rect', rect(0, 0, 250, 300, CREAM, { rx: 10 })) +
+    sh('rect', rect(24, 24, 150, 18, INK, { rx: 4, 'stroke-width': 0 }), 0) +
+    [[66, [56, 40, 62]], [96, [48, 62, 44]], [126, [40, 30, 58, 36]], [156, [60, 44, 52]], [186, [36, 52, 66]], [216, [54, 40, 58]], [246, [44, 66]]].map(([y, ws], row) => {
+      let x = 24, out = '';
+      ws.forEach((w, i) => {
+        const hidden = row >= 2 && (row >= 5 || (i + row) % 2 === 0);
+        out += hidden ? el('rect', rect(x, y, w, 14, 'none', { rx: 4, 'stroke-width': 3, 'stroke-dasharray': '6 6' })) : el('rect', rect(x, y, w, 14, INK, { rx: 4, 'stroke-width': 0 }));
+        x += w + 10;
+      });
+      return out;
+    }).join(''), 'translate(70 40) rotate(-6)');
+  // microphone on a stand
+  b += g(el('path', path('M0 0 L0 200 M-50 200 L50 200', 'none', { 'stroke-width': 10 })) +
+    el('path', path('M0 30 L0 -10', 'none', { 'stroke-width': 8 })) +
+    sh('rect', rect(-26, -96, 52, 90, SUN, { rx: 26 })) +
+    [-70, -50, -30].map((y) => el('path', path(`M-26 ${y} L26 ${y}`, 'none', { 'stroke-width': 3 }))).join(''), 'translate(514 124)');
+  // steno keys, a few pressed as a chord
+  const keysRow = [0, 1, 2, 3, 4, 5, 6, 7];
+  b += keysRow.map((i) => sh('rect', rect(412 + i * 26, 352, 20, 30, [1, 3, 6].includes(i) ? MINT : CREAM, { rx: 5, 'stroke-width': 3 }), 3)).join('');
+  b += sparkle(610, 60, 11, CREAM) + sparkle(380, 90, 8, SUN);
+  return svg('Memorizer cover: a script whose words fade away line by line, beside a microphone and a row of keys', TOMATO, b);
+}
+
 writeFileSync(new URL('../covers/city-drive.svg', import.meta.url), cityDrive());
 writeFileSync(new URL('../covers/takraw.svg', import.meta.url), takraw());
 writeFileSync(new URL('../covers/boatrunners.svg', import.meta.url), boatrunners());
 writeFileSync(new URL('../covers/lit-roadmap.svg', import.meta.url), litRoadmap());
+writeFileSync(new URL('../covers/memorizer.svg', import.meta.url), memorizer());
 console.log('covers written');
