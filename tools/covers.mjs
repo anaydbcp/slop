@@ -180,9 +180,40 @@ function memorizer() {
   return svg('Memorizer cover: a script whose words fade away line by line, beside a microphone and a row of keys', TOMATO, b);
 }
 
+// ---------- Impromptu Drills: a prize wheel to spin, a stopwatch, and a speech bubble ----------
+function impromptu() {
+  let b = '';
+  // spinner wheel
+  const cx = 190, cy = 210, r = 130, cols = [TOMATO, CREAM, MINT, CREAM, PERI, CREAM, TOMATO, CREAM, MINT, CREAM, PERI, CREAM];
+  b += el('circle', circ(cx + SH, cy + SH, r, INK));
+  cols.forEach((c, i) => {
+    const a0 = (i / cols.length) * Math.PI * 2, a1 = ((i + 1) / cols.length) * Math.PI * 2;
+    const p0 = [cx + r * Math.cos(a0), cy + r * Math.sin(a0)], p1 = [cx + r * Math.cos(a1), cy + r * Math.sin(a1)];
+    b += el('path', path(`M${cx} ${cy} L${p0[0].toFixed(1)} ${p0[1].toFixed(1)} A${r} ${r} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} Z`, c, { 'stroke-width': 3 }));
+  });
+  b += el('circle', circ(cx, cy, r, 'none'));
+  b += sh('circle', circ(cx, cy, 18, SUN), 3);
+  // pointer at the top
+  b += sh('path', path(`M${cx - 16} 56 L${cx + 16} 56 L${cx} 92 Z`, INK), 3);
+  // spin lines
+  b += el('path', path(`M${cx + r + 18} ${cy - 60} q 14 30 0 60 M${cx - r - 18} ${cy + 60} q -14 -30 0 -60`, 'none', { 'stroke-width': 5, stroke: INK }));
+  // stopwatch
+  b += g(sh('rect', rect(-14, -104, 28, 18, INK, { rx: 4 }), 3) + sh('circle', circ(0, 0, 86, CREAM)) +
+    el('circle', circ(0, 0, 70, 'none', { 'stroke-width': 3, 'stroke-dasharray': '3 14' })) +
+    el('path', path('M0 0 L0 -70 A70 70 0 0 1 60.6 -35 Z', TOMATO, { 'stroke-width': 3 })) +
+    el('path', path('M0 0 L50 -29', 'none', { 'stroke-width': 7 })) + el('circle', circ(0, 0, 8, INK)) +
+    sh('rect', rect(60, -90, 24, 14, INK, { rx: 4, transform: 'rotate(40 72 -83)' }), 3), 'translate(480 240)');
+  // speech bubble
+  b += g(sh('path', path('M0 0 L130 0 Q 144 0 144 14 L144 60 Q 144 74 130 74 L46 74 L20 96 L26 74 L14 74 Q 0 74 0 60 L0 14 Q 0 0 14 0 Z', CREAM)) +
+    el('path', path('M24 26 L118 26 M24 48 L92 48', 'none', { 'stroke-width': 6 })), 'translate(400 20)');
+  b += sparkle(360, 90, 10, CREAM) + sparkle(600, 360, 9, CREAM) + sparkle(340, 350, 7, TOMATO);
+  return svg('Impromptu Drills cover: a prize wheel to spin for a theme, a stopwatch and a speech bubble', SUN, b);
+}
+
 writeFileSync(new URL('../covers/city-drive.svg', import.meta.url), cityDrive());
 writeFileSync(new URL('../covers/takraw.svg', import.meta.url), takraw());
 writeFileSync(new URL('../covers/boatrunners.svg', import.meta.url), boatrunners());
 writeFileSync(new URL('../covers/lit-roadmap.svg', import.meta.url), litRoadmap());
 writeFileSync(new URL('../covers/memorizer.svg', import.meta.url), memorizer());
+writeFileSync(new URL('../covers/impromptu-drills.svg', import.meta.url), impromptu());
 console.log('covers written');

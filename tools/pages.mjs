@@ -73,6 +73,19 @@ export const PROJECTS = [
       ['Steno chords', 'From the default dictionary of <a href="https://www.openstenoproject.org/plover/">Plover</a>, the free steno program by the Open Steno Project.'],
     ],
   },
+  {
+    slug: 'impromptu-drills', name: 'Impromptu Drills', accent: '#FFC93C', verb: 'Open', url: 'https://impromptu-drills.netlify.app/',
+    alt: 'A prize wheel to spin for a theme, a stopwatch and a speech bubble',
+    blurb: 'Practice for NSDA Impromptu speaking. Spin for a theme, get your prompts and a clock, and say it out loud.',
+    about: [
+      'Practice drills for NSDA Impromptu, the speech event where you get a prompt and a few minutes to build a speech on the spot.',
+      'Spin is the real thing: spin for a theme, get three prompts, pick one, prep and give the speech. The short drills each train one skill: Link It connects a random prompt to an unrelated thesis, Keep Talking has you prove a thesis with one example for as long as you can, Prove It is one full body point, and Roadmap is the opening with a hook and a preview.',
+      'It comes with over 11,000 themed prompts in 65 themes, plus theses and real-world examples to work with. You get the material and a clock, and you do the talking.',
+    ],
+    credits: [
+      ['Art and sound', 'None. It is all text and a timer.'],
+    ],
+  },
 ];
 
 const page = (p) => `<!DOCTYPE html>
