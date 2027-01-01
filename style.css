@@ -97,3 +97,8 @@ a.card:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   .credits { padding: 20px; }
   .credits div { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* A real screenshot on a project's page */
+.shot { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.shot img { display: block; width: 100%; height: auto; border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--ink); background: #111; }
+.shot figcaption { font-size: 15px; color: var(--dusk); }

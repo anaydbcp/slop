@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission Control · slop</title>
+  <meta name="description" content="A Claude Code mod that docks a live dashboard beside the chat: progress, agents, tasks, usage limits and git stats.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="project" style="--accent: #FFC93C">
+    <a class="back" href="../">← All the slop</a>
+    <h1 class="project-title" data-letters="Mission Control" data-face="#FFC93C">Mission Control</h1>
+    <img class="hero" src="../covers/mission-control.svg" alt="A chat window beside a live dashboard of progress bars, agent rows and usage limits" width="640" height="400">
+    <section class="about">
+      <p>A mod for Claude Code that puts a live dashboard on the right of the chat while the conversation stays on the left.</p>
+      <p>Claude forecasts its work as checkpoints, and a progress bar fills in as each one lands, with the time left. Each helper agent gets its own row saying what it is doing right now, next to a live task list.</p>
+      <p>It also shows your 5-hour and 7-day usage limits with when they reset, and git stats like the branch, unpushed commits and lines of code. When you hit a limit, it can pick the work back up by itself once the limit resets.</p>
+      <p>You install it as a Claude Code plugin from the GitHub repo.</p>
+      <a class="play" href="https://github.com/anaydbcp/claude-usage-bar">Get the code on GitHub</a>
+    </section>
+    <figure class="shot"><img src="../screenshots/mission-control.webp" alt="The Mission Control dashboard: a big block-letter banner, a progress bar at 99 percent, the main agent, 5-hour and 7-day limit bars, and git stats" width="960" height="796" loading="lazy"><figcaption>The dashboard while a task is running.</figcaption></figure>
+    <section class="credits" aria-labelledby="credits">
+      <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
+      <dl>
+        <div><dt>Art and sound</dt><dd>None. The banner is block letters drawn in the terminal.</dd></div>
+        <div><dt>Built with</dt><dd>TypeScript, as a Claude Code plugin.</dd></div>
+      </dl>
+    </section>
+    <footer class="foot">Made with AI and a lot of trial and error. <a href="../">Back to all the slop</a></footer>
+  </main>
+  <script type="module" src="../letters.js"></script>
+</body>
+</html>

@@ -292,6 +292,59 @@ function halo() {
   return svg('Halo cover: a browser window with its tabs down the left side and a search bar in the middle, under a glowing ring', PERI, b);
 }
 
+// ---------- NotchBeat: the notch opening into a two-lane rhythm game, with the D F and J K keys ----------
+function notchBeat() {
+  const RED = '#FF6B6B', BLUE = '#6FA2FF';
+  let b = '';
+  // laptop lid edge and the screen
+  b += sh('rect', rect(40, -20, 560, 250, '#2E2A44', { rx: 18 }));
+  b += el('rect', rect(58, -20, 524, 232, '#3E3A58', { 'stroke-width': 0 }));
+  // the island dropping out of the notch
+  b += sh('path', path('M170 -10 L470 -10 L470 150 Q470 176 444 176 L196 176 Q170 176 170 150 Z', INK));
+  b += el('rect', rect(290, -10, 60, 22, '#000', { rx: 8, 'stroke-width': 0 }));
+  // two lanes with notes
+  b += el('rect', rect(186, 40, 268, 50, '#3A2230', { rx: 12, 'stroke-width': 0 })) + el('rect', rect(186, 104, 268, 50, '#222A44', { rx: 12, 'stroke-width': 0 }));
+  b += el('circle', circ(214, 65, 16, 'none', { stroke: CREAM, 'stroke-width': 4 })) + el('circle', circ(214, 129, 16, 'none', { stroke: CREAM, 'stroke-width': 4 }));
+  for (const x of [262, 330, 404]) b += el('circle', circ(x, 65, 12, RED, { stroke: CREAM, 'stroke-width': 3 }));
+  for (const x of [280, 340]) b += el('circle', circ(x, 129, 12, BLUE, { stroke: CREAM, 'stroke-width': 3 }));
+  b += el('rect', rect(376, 122, 66, 14, BLUE, { rx: 7, stroke: CREAM, 'stroke-width': 3 }));
+  // sparks from a hit
+  b += el('path', path('M214 36 L214 26 M190 46 L182 40 M238 46 L246 40', 'none', { stroke: SUN, 'stroke-width': 4 }));
+  // keycaps
+  const key = (x, t, c) => sh('rect', rect(x, 290, 70, 64, c, { rx: 12 }), 5) + `<text x="${x + 35}" y="334" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="30" fill="${CREAM}">${t}</text>`;
+  b += key(150, 'D', RED) + key(236, 'F', RED) + key(334, 'J', BLUE) + key(420, 'K', BLUE);
+  // music notes
+  b += g(sh('path', path('M0 0 L0 -40 L26 -48 L26 -8', 'none', { 'stroke-width': 6 }), 3) + sh('circle', circ(-6, 0, 9, CREAM), 3) + sh('circle', circ(20, -8, 9, CREAM), 3), 'translate(560 330)');
+  b += sparkle(70, 300, 10, CREAM) + sparkle(600, 250, 8, SUN);
+  return svg('NotchBeat cover: a laptop notch opening into a two-lane rhythm game, with the D, F, J and K keys below', TOMATO, b);
+}
+
+// ---------- Mission Control: a chat beside a live dashboard of progress bars, agents and limits ----------
+function missionControl() {
+  const CLAY = '#E07A5F';
+  let b = '';
+  b += g(sh('rect', rect(0, 0, 560, 320, '#232637', { rx: 14 })) +
+    el('path', path('M236 20 L236 300', 'none', { stroke: '#3B3F55', 'stroke-width': 2 })) +
+    // chat on the left: speech bubbles
+    el('rect', rect(20, 24, 160, 34, '#34384E', { rx: 10, 'stroke-width': 0 })) +
+    el('rect', rect(56, 72, 160, 48, '#4A4F6A', { rx: 10, 'stroke-width': 0 })) +
+    el('rect', rect(20, 134, 140, 34, '#34384E', { rx: 10, 'stroke-width': 0 })) +
+    el('rect', rect(20, 266, 196, 30, 'none', { rx: 8, stroke: '#5A5F7A', 'stroke-width': 2 })) +
+    el('rect', rect(32, 277, 8, 8, CLAY, { 'stroke-width': 0 })) +
+    // dashboard on the right: a block banner, progress, agents and limits
+    [0, 1, 2, 3, 4, 5, 6].map((i) => el('rect', rect(256 + i * 38, 26, 30, 30, i % 2 ? '#F4A688' : CLAY, { rx: 3, 'stroke-width': 0 }))).join('') +
+    el('rect', rect(256, 76, 280, 14, '#3B3F55', { rx: 4, 'stroke-width': 0 })) + el('rect', rect(256, 76, 236, 14, CLAY, { rx: 4, 'stroke-width': 0 })) +
+    el('rect', rect(256, 110, 60, 10, CREAM, { rx: 3, 'stroke-width': 0 })) + el('rect', rect(326, 110, 160, 10, CLAY, { rx: 3, 'stroke-width': 0 })) +
+    el('rect', rect(270, 128, 120, 8, '#B7B3CC', { rx: 3, 'stroke-width': 0 })) +
+    el('rect', rect(256, 150, 60, 10, CREAM, { rx: 3, 'stroke-width': 0 })) + el('rect', rect(326, 150, 100, 10, PERI, { rx: 3, 'stroke-width': 0 })) +
+    el('rect', rect(270, 168, 90, 8, '#B7B3CC', { rx: 3, 'stroke-width': 0 })) +
+    el('rect', rect(256, 204, 24, 10, CREAM, { rx: 3, 'stroke-width': 0 })) + el('rect', rect(290, 204, 200, 12, '#3B3F55', { rx: 3, 'stroke-width': 0 })) + el('rect', rect(290, 204, 46, 12, '#6BCB77', { rx: 3, 'stroke-width': 0 })) +
+    el('rect', rect(256, 234, 24, 10, CREAM, { rx: 3, 'stroke-width': 0 })) + el('rect', rect(290, 234, 200, 12, '#3B3F55', { rx: 3, 'stroke-width': 0 })) + el('rect', rect(290, 234, 28, 12, '#B4B8FF', { rx: 3, 'stroke-width': 0 })) +
+    el('rect', rect(256, 268, 110, 10, '#B7B3CC', { rx: 3, 'stroke-width': 0 })) + el('rect', rect(256, 284, 80, 10, '#6BCB77', { rx: 3, 'stroke-width': 0 })), 'translate(40 40)');
+  b += sparkle(610, 60, 11, CREAM) + sparkle(30, 380, 8, CREAM);
+  return svg('Mission Control cover: a chat window beside a live dashboard of progress bars, agent rows and usage limits', SUN, b);
+}
+
 writeFileSync(new URL('../covers/city-drive.svg', import.meta.url), cityDrive());
 writeFileSync(new URL('../covers/takraw.svg', import.meta.url), takraw());
 writeFileSync(new URL('../covers/boatrunners.svg', import.meta.url), boatrunners());
@@ -301,4 +354,6 @@ writeFileSync(new URL('../covers/impromptu-drills.svg', import.meta.url), improm
 writeFileSync(new URL('../covers/wordless.svg', import.meta.url), wordless());
 writeFileSync(new URL('../covers/sci-fi-shooter.svg', import.meta.url), scifiShooter());
 writeFileSync(new URL('../covers/halo.svg', import.meta.url), halo());
+writeFileSync(new URL('../covers/notchbeat.svg', import.meta.url), notchBeat());
+writeFileSync(new URL('../covers/mission-control.svg', import.meta.url), missionControl());
 console.log('covers written');

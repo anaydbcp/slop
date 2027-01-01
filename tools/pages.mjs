@@ -131,6 +131,38 @@ export const PROJECTS = [
       ['Built with', 'Electron and TypeScript.'],
     ],
   },
+  {
+    slug: 'notchbeat', name: 'NotchBeat', accent: '#FF5A4E', verb: 'Get the code', url: 'https://github.com/anaydbcp/notch-beat',
+    alt: 'A laptop notch opening into a two-lane rhythm game, with the D, F, J and K keys below',
+    blurb: 'A rhythm game that lives in your MacBook notch and plays along with whatever you have on Spotify.',
+    shot: { file: 'notchbeat.webp', w: 1256, h: 450, alt: 'NotchBeat open under the notch: two lanes, D F and J K to hit, Space to start, and a Play button', caption: 'NotchBeat opened up from the notch.' },
+    about: [
+      'A Mac app that turns the MacBook notch into a little Spotify "now playing" island. Click it and it drops down into a two-lane rhythm game whose notes follow the song you are listening to.',
+      'Hit the top lane with D or F and the bottom lane with J or K. There are held notes, drumrolls to mash and chords to hit on both lanes at once. The notes follow the song\u2019s drums: kicks on one lane, snares and claps on the other, with busier patterns in the loud parts.',
+      'The lanes take their colours from the album cover, the effects grow with your combo up to FEVER at 100, and the game never makes a sound of its own: you only hear the song.',
+      'It needs a Mac with a notch and Spotify, and you build it from the code.',
+    ],
+    credits: [
+      ['Art and sound', 'None. It plays no sounds of its own, and the colours come from the album cover of whatever you are listening to.'],
+      ['Built with', '<a href="https://tauri.app">Tauri</a>, Rust, React and TypeScript.'],
+    ],
+  },
+  {
+    slug: 'mission-control', name: 'Mission Control', accent: '#FFC93C', verb: 'Get the code', url: 'https://github.com/anaydbcp/claude-usage-bar',
+    alt: 'A chat window beside a live dashboard of progress bars, agent rows and usage limits',
+    blurb: 'A Claude Code mod that docks a live dashboard beside the chat: progress, agents, tasks, usage limits and git stats.',
+    shot: { file: 'mission-control.webp', w: 960, h: 796, alt: 'The Mission Control dashboard: a big block-letter banner, a progress bar at 99 percent, the main agent, 5-hour and 7-day limit bars, and git stats', caption: 'The dashboard while a task is running.' },
+    about: [
+      'A mod for Claude Code that puts a live dashboard on the right of the chat while the conversation stays on the left.',
+      'Claude forecasts its work as checkpoints, and a progress bar fills in as each one lands, with the time left. Each helper agent gets its own row saying what it is doing right now, next to a live task list.',
+      'It also shows your 5-hour and 7-day usage limits with when they reset, and git stats like the branch, unpushed commits and lines of code. When you hit a limit, it can pick the work back up by itself once the limit resets.',
+      'You install it as a Claude Code plugin from the GitHub repo.',
+    ],
+    credits: [
+      ['Art and sound', 'None. The banner is block letters drawn in the terminal.'],
+      ['Built with', 'TypeScript, as a Claude Code plugin.'],
+    ],
+  },
 ];
 
 const page = (p) => `<!DOCTYPE html>
@@ -154,6 +186,7 @@ const page = (p) => `<!DOCTYPE html>
       ${p.about.map((t) => `<p>${esc(t)}</p>`).join('\n      ')}
       ${p.url ? `<a class="play" href="${p.url}">${p.verb === 'Get the code' ? 'Get the code on GitHub' : `${p.verb} ${esc(p.name)}`}</a>` : ''}
     </section>
+    ${p.shot ? `<figure class="shot"><img src="../screenshots/${p.shot.file}" alt="${esc(p.shot.alt)}" width="${p.shot.w}" height="${p.shot.h}" loading="lazy"><figcaption>${esc(p.shot.caption)}</figcaption></figure>` : ''}
     <section class="credits" aria-labelledby="credits">
       <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
       <dl>
@@ -173,9 +206,10 @@ for (const p of PROJECTS) {
   writeFileSync(new URL('index.html', dir), page(p));
 }
 
-// Homepage cards, newest project first (by when each GitHub repo was created).
+// Homepage cards, newest project first (by when each GitHub repo was created;
+// Mission Control by the commit that added it, since its repo is older).
 // Lit Roadmap and Impromptu Drills have no repo to date them, so they go last.
-export const ORDER = ['sci-fi-shooter', 'memorizer', 'city-drive', 'halo', 'boatrunners', 'takraw', 'wordless', 'lit-roadmap', 'impromptu-drills'];
+export const ORDER = ['sci-fi-shooter', 'memorizer', 'city-drive', 'halo', 'boatrunners', 'takraw', 'mission-control', 'notchbeat', 'wordless', 'lit-roadmap', 'impromptu-drills'];
 const card = (p) => `      <a class="card" href="${p.slug}/" style="--accent: ${p.accent}">
         <img class="cover" src="covers/${p.slug}.svg" alt="${esc(p.alt)}" width="640" height="400">
         <div class="body">
