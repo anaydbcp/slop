@@ -86,6 +86,21 @@ export const PROJECTS = [
       ['Art and sound', 'None. It is all text and a timer.'],
     ],
   },
+  {
+    slug: 'wordless', name: 'Wordless', accent: '#3DD6B5', verb: 'Get the code', url: 'https://github.com/anaydbcp/wordless',
+    alt: 'A terminal text editor with a live preview, sharing a file with a second laptop',
+    blurb: 'A minimalist text editor that runs in your terminal, with a live preview and real-time sharing across your local network.',
+    about: [
+      'A minimalist text editor that runs in the terminal, made as an alternative to Verbatim for Google Docs.',
+      'Write in Markdown and switch between the editor, a live preview or both side by side. Save, load, rename and start files from the home screen, and keep an eye on the word and character count at the bottom.',
+      'On the Network tab, one person hosts a file and others on the same network join it, and everyone sees the changes in real time.',
+      'It runs on your own computer rather than in a browser: install Python 3.11 or newer and Textual, then run main.py.',
+    ],
+    credits: [
+      ['Art and sound', 'None. The big WORDLESS banner is text art in the code.'],
+      ['Built with', '<a href="https://textual.textualize.io">Textual</a>, by Textualize.'],
+    ],
+  },
 ];
 
 const page = (p) => `<!DOCTYPE html>
@@ -107,7 +122,7 @@ const page = (p) => `<!DOCTYPE html>
     <img class="hero" src="../covers/${p.slug}.svg" alt="${esc(p.alt)}" width="640" height="400">
     <section class="about">
       ${p.about.map((t) => `<p>${esc(t)}</p>`).join('\n      ')}
-      <a class="play" href="${p.url}">${p.verb} ${esc(p.name)}</a>
+      <a class="play" href="${p.url}">${p.verb === 'Get the code' ? 'Get the code on GitHub' : `${p.verb} ${esc(p.name)}`}</a>
     </section>
     <section class="credits" aria-labelledby="credits">
       <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>

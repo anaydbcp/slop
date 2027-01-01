@@ -210,10 +210,41 @@ function impromptu() {
   return svg('Impromptu Drills cover: a prize wheel to spin for a theme, a stopwatch and a speech bubble', SUN, b);
 }
 
+// ---------- Wordless: a terminal text editor, shared live between two laptops ----------
+function wordless() {
+  let b = '';
+  // terminal window
+  b += g(sh('rect', rect(0, 0, 330, 250, INK, { rx: 12 })) +
+    el('rect', rect(0, 0, 330, 34, '#2E2A44', { rx: 12 })) + el('rect', rect(0, 22, 330, 12, '#2E2A44', { 'stroke-width': 0 })) +
+    [[20, TOMATO], [40, SUN], [60, MINT]].map(([x, c]) => el('circle', circ(x, 17, 6, c, { 'stroke-width': 0 }))).join('') +
+    el('rect', rect(90, 8, 70, 20, INK, { rx: 4, 'stroke-width': 0 })) + el('rect', rect(170, 8, 80, 20, '#2E2A44', { rx: 4, stroke: '#4A4566', 'stroke-width': 2 })) +
+    // editor side: text lines and a cursor
+    [[56, 120], [76, 90], [96, 110], [116, 70], [136, 100], [156, 84]].map(([y, w]) => el('rect', rect(18, y, w, 8, CREAM, { rx: 3, 'stroke-width': 0 }))).join('') +
+    el('rect', rect(108, 152, 10, 16, MINT, { 'stroke-width': 0 })) +
+    el('path', path('M160 46 L160 210', 'none', { stroke: '#4A4566', 'stroke-width': 2 })) +
+    // preview side: a heading and lines
+    el('rect', rect(176, 56, 110, 14, MINT, { rx: 3, 'stroke-width': 0 })) +
+    [[82, 130], [100, 112], [118, 124], [136, 90]].map(([y, w]) => el('rect', rect(176, y, w, 7, '#B7B3CC', { rx: 3, 'stroke-width': 0 }))).join('') +
+    // footer bar
+    el('rect', rect(0, 216, 330, 34, '#2E2A44', { rx: 12 })) + el('rect', rect(0, 216, 330, 12, '#2E2A44', { 'stroke-width': 0 })) +
+    el('circle', circ(22, 233, 6, MINT, { 'stroke-width': 0 })) + el('rect', rect(36, 229, 90, 8, '#B7B3CC', { rx: 3, 'stroke-width': 0 })) +
+    el('rect', rect(220, 229, 92, 8, '#B7B3CC', { rx: 3, 'stroke-width': 0 })), 'translate(40 40)');
+  // second laptop receiving the live share
+  b += g(sh('rect', rect(0, 0, 170, 110, CREAM, { rx: 8 })) + el('rect', rect(12, 12, 146, 86, INK, { rx: 4 })) +
+    [[26, 90], [42, 110], [58, 70], [74, 96]].map(([y, w]) => el('rect', rect(24, y, w, 7, CREAM, { rx: 3, 'stroke-width': 0 }))).join('') +
+    sh('path', path('M-18 110 L188 110 L200 128 L-30 128 Z', '#B7B3CC'), 4), 'translate(430 220)');
+  // signal waves between them
+  b += g([24, 44, 64].map((r) => el('path', path(`M${-r * .7} ${-r * .7} A${r} ${r} 0 0 1 ${r * .7} ${-r * .7}`, 'none', { 'stroke-width': 6, stroke: INK }))).join('') +
+    sh('circle', circ(0, 0, 8, CREAM), 3), 'translate(515 170)');
+  b += sparkle(420, 70, 11, CREAM) + sparkle(600, 80, 8, SUN) + sparkle(395, 370, 8, CREAM);
+  return svg('Wordless cover: a terminal text editor with a live preview, sharing a file with a second laptop', MINT, b);
+}
+
 writeFileSync(new URL('../covers/city-drive.svg', import.meta.url), cityDrive());
 writeFileSync(new URL('../covers/takraw.svg', import.meta.url), takraw());
 writeFileSync(new URL('../covers/boatrunners.svg', import.meta.url), boatrunners());
 writeFileSync(new URL('../covers/lit-roadmap.svg', import.meta.url), litRoadmap());
 writeFileSync(new URL('../covers/memorizer.svg', import.meta.url), memorizer());
 writeFileSync(new URL('../covers/impromptu-drills.svg', import.meta.url), impromptu());
+writeFileSync(new URL('../covers/wordless.svg', import.meta.url), wordless());
 console.log('covers written');
