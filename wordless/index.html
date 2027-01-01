@@ -13,23 +13,44 @@
 <body>
   <main class="project" style="--accent: #3DD6B5">
     <a class="back" href="../">← All the slop</a>
-    <h1 class="project-title" data-letters="Wordless" data-face="#3DD6B5">Wordless</h1>
-    <img class="hero" src="../covers/wordless.svg" alt="A terminal text editor with a live preview, sharing a file with a second laptop" width="640" height="400">
-    <section class="about">
-      <p>A minimalist text editor that runs in the terminal, made as an alternative to Verbatim for Google Docs.</p>
-      <p>Write in Markdown and switch between the editor, a live preview or both side by side. Save, load, rename and start files from the home screen, and keep an eye on the word and character count at the bottom.</p>
-      <p>On the Network tab, one person hosts a file and others on the same network join it, and everyone sees the changes in real time.</p>
-      <p>It runs on your own computer rather than in a browser: install Python 3.11 or newer and Textual, then run main.py.</p>
-      <a class="play" href="https://github.com/anaydbcp/wordless">Get the code on GitHub</a>
-    </section>
-    
-    <section class="credits" aria-labelledby="credits">
-      <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
-      <dl>
-        <div><dt>Art and sound</dt><dd>None. The big WORDLESS banner is text art in the code.</dd></div>
-        <div><dt>Built with</dt><dd><a href="https://textual.textualize.io">Textual</a>, by Textualize.</dd></div>
-      </dl>
-    </section>
+    <header class="hero-row">
+      <div class="hero-text">
+        <h1 class="project-title" data-letters="Wordless" data-face="#3DD6B5">Wordless</h1>
+        <p class="lead">A minimalist text editor that runs in your terminal, with a live preview and real-time sharing across your local network.</p>
+        <div class="actions">
+          <a class="play" href="https://github.com/anaydbcp/wordless">Get the code on GitHub</a>
+          <a class="ghost" href="#credits">See the credits</a>
+        </div>
+      </div>
+      <img class="hero" src="../covers/wordless.svg" alt="A terminal text editor with a live preview, sharing a file with a second laptop" width="640" height="400">
+    </header>
+    <div class="details">
+      <section class="about" aria-labelledby="about">
+        <h2 id="about" class="section-title" data-letters="About">About</h2>
+        <p>A minimalist text editor that runs in the terminal, made as an alternative to Verbatim for Google Docs.</p>
+        <p>Write in Markdown and switch between the editor, a live preview or both side by side. Save, load, rename and start files from the home screen, and keep an eye on the word and character count at the bottom.</p>
+        <p>On the Network tab, one person hosts a file and others on the same network join it, and everyone sees the changes in real time.</p>
+        <p>It runs on your own computer rather than in a browser: install Python 3.11 or newer and Textual, then run main.py.</p>
+        
+      </section>
+      <aside class="credits" aria-labelledby="credits">
+        <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
+        <dl>
+          <div><dt>Art and sound</dt><dd>None. The big WORDLESS banner is text art in the code.</dd></div>
+          <div><dt>Built with</dt><dd><a href="https://textual.textualize.io">Textual</a>, by Textualize.</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <nav class="more-slop" aria-label="More projects">
+      <a class="next-card" href="../notchbeat/" style="--accent: #FF5A4E">
+        <img src="../covers/notchbeat.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Newer</small><b>NotchBeat</b></span>
+      </a>
+      <a class="next-card" href="../lit-roadmap/" style="--accent: #7B8CFF">
+        <img src="../covers/lit-roadmap.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Older</small><b>Lit Roadmap</b></span>
+      </a>
+    </nav>
     <footer class="foot">Made with AI and a lot of trial and error. <a href="../">Back to all the slop</a></footer>
   </main>
   <script type="module" src="../letters.js"></script>

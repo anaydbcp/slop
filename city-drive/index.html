@@ -13,23 +13,44 @@
 <body>
   <main class="project" style="--accent: #FF5A4E">
     <a class="back" href="../">← All the slop</a>
-    <h1 class="project-title" data-letters="City Drive" data-face="#FF5A4E">City Drive</h1>
-    <img class="hero" src="../covers/city-drive.svg" alt="A magenta car carrying a parcel through a blocky city, with a police car close behind" width="640" height="400">
-    <section class="about">
-      <p>You drive a magenta car around a stacked, low-poly city. Smashing things adds to your debt, and the deeper it gets, the harder the police chase you.</p>
-      <p>Arrows on the road lead you to parcels. Every delivery clears some debt and lets you pick an upgrade, like nitro, springs for hopping over traffic, a wrecking ball on a chain or a glider.</p>
-      <p>Everyone who opens the page drives in the same city and shares one debt. Pull up next to another player to race them.</p>
-      <a class="play" href="https://anaydbcp.github.io/city-drive/">Play City Drive</a>
-    </section>
-    
-    <section class="credits" aria-labelledby="credits">
-      <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
-      <dl>
-        <div><dt>3D models</dt><dd>All the cars, buildings, roads, trains and boats are from <a href="https://kenney.nl">Kenney</a>: Car Kit, City Kit Commercial, City Kit Industrial, City Kit Roads, City Kit Suburban, Train Kit (with Guus Vermeulen and Tony Schaer) and Watercraft Kit. Free to use (CC0).</dd></div>
-        <div><dt>Sound</dt><dd>Made in code. No sound files.</dd></div>
-        <div><dt>Built with</dt><dd><a href="https://threejs.org">three.js</a>.</dd></div>
-      </dl>
-    </section>
+    <header class="hero-row">
+      <div class="hero-text">
+        <h1 class="project-title" data-letters="City Drive" data-face="#FF5A4E">City Drive</h1>
+        <p class="lead">Deliver parcels around a blocky city to pay off your debt. Smash too much and the police come after you. Everyone online shares the same city.</p>
+        <div class="actions">
+          <a class="play" href="https://anaydbcp.github.io/city-drive/">Play City Drive</a>
+          <a class="ghost" href="#credits">See the credits</a>
+        </div>
+      </div>
+      <img class="hero" src="../covers/city-drive.svg" alt="A magenta car carrying a parcel through a blocky city, with a police car close behind" width="640" height="400">
+    </header>
+    <div class="details">
+      <section class="about" aria-labelledby="about">
+        <h2 id="about" class="section-title" data-letters="About">About</h2>
+        <p>You drive a magenta car around a stacked, low-poly city. Smashing things adds to your debt, and the deeper it gets, the harder the police chase you.</p>
+        <p>Arrows on the road lead you to parcels. Every delivery clears some debt and lets you pick an upgrade, like nitro, springs for hopping over traffic, a wrecking ball on a chain or a glider.</p>
+        <p>Everyone who opens the page drives in the same city and shares one debt. Pull up next to another player to race them.</p>
+        
+      </section>
+      <aside class="credits" aria-labelledby="credits">
+        <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
+        <dl>
+          <div><dt>3D models</dt><dd>All the cars, buildings, roads, trains and boats are from <a href="https://kenney.nl">Kenney</a>: Car Kit, City Kit Commercial, City Kit Industrial, City Kit Roads, City Kit Suburban, Train Kit (with Guus Vermeulen and Tony Schaer) and Watercraft Kit. Free to use (CC0).</dd></div>
+          <div><dt>Sound</dt><dd>Made in code. No sound files.</dd></div>
+          <div><dt>Built with</dt><dd><a href="https://threejs.org">three.js</a>.</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <nav class="more-slop" aria-label="More projects">
+      <a class="next-card" href="../memorizer/" style="--accent: #FF5A4E">
+        <img src="../covers/memorizer.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Newer</small><b>Memorizer</b></span>
+      </a>
+      <a class="next-card" href="../halo/" style="--accent: #7B8CFF">
+        <img src="../covers/halo.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Older</small><b>Halo</b></span>
+      </a>
+    </nav>
     <footer class="foot">Made with AI and a lot of trial and error. <a href="../">Back to all the slop</a></footer>
   </main>
   <script type="module" src="../letters.js"></script>

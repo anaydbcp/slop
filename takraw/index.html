@@ -13,24 +13,45 @@
 <body>
   <main class="project" style="--accent: #FFC93C">
     <a class="back" href="../">← All the slop</a>
-    <h1 class="project-title" data-letters="Takraw" data-face="#FFC93C">Takraw</h1>
-    <img class="hero" src="../covers/takraw.svg" alt="A player doing a scissor kick over the net in a temple courtyard" width="640" height="400">
-    <section class="about">
-      <p>Sepak takraw is volleyball played with your feet, a woven ball and a lot of acrobatics. Each side gets three touches to set, spike or save the ball, and the first to 7 points wins.</p>
-      <p>Play 1v1, 2v2 or 3v3 online with friends, or against a computer player from Easy up to Unbeatable. There is a practice mode with a ball machine too.</p>
-      <p>There are twelve courts to pick from, day or night, from a temple courtyard at dusk to a lotus pond, a night market and a Bangkok rooftop.</p>
-      <a class="play" href="https://anaydbcp.github.io/takraw/">Play Takraw</a>
-    </section>
-    
-    <section class="credits" aria-labelledby="credits">
-      <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
-      <dl>
-        <div><dt>3D models</dt><dd>None from outside. The temples, players, trees, lanterns and skies are all built in code.</dd></div>
-        <div><dt>Textures</dt><dd>Floor, wall, roof, wood, sand and rock textures from <a href="https://polyhaven.com">Poly Haven</a>, including Large Grey Tiles and Rough Wood by Rob Tuytel and Roof Tiles by Stephan Seeliger. Free to use (CC0). The water ripple texture comes from the <a href="https://threejs.org">three.js</a> examples (MIT licence).</dd></div>
-        <div><dt>Sound</dt><dd>Made in code. No sound files.</dd></div>
-        <div><dt>Built with</dt><dd><a href="https://threejs.org">three.js</a> and <a href="https://peerjs.com">PeerJS</a> for online play.</dd></div>
-      </dl>
-    </section>
+    <header class="hero-row">
+      <div class="hero-text">
+        <h1 class="project-title" data-letters="Takraw" data-face="#FFC93C">Takraw</h1>
+        <p class="lead">Kick volleyball in a Thai temple courtyard. Set, spike, block and dig your way to 7 points against friends online or the computer.</p>
+        <div class="actions">
+          <a class="play" href="https://anaydbcp.github.io/takraw/">Play Takraw</a>
+          <a class="ghost" href="#credits">See the credits</a>
+        </div>
+      </div>
+      <img class="hero" src="../covers/takraw.svg" alt="A player doing a scissor kick over the net in a temple courtyard" width="640" height="400">
+    </header>
+    <div class="details">
+      <section class="about" aria-labelledby="about">
+        <h2 id="about" class="section-title" data-letters="About">About</h2>
+        <p>Sepak takraw is volleyball played with your feet, a woven ball and a lot of acrobatics. Each side gets three touches to set, spike or save the ball, and the first to 7 points wins.</p>
+        <p>Play 1v1, 2v2 or 3v3 online with friends, or against a computer player from Easy up to Unbeatable. There is a practice mode with a ball machine too.</p>
+        <p>There are twelve courts to pick from, day or night, from a temple courtyard at dusk to a lotus pond, a night market and a Bangkok rooftop.</p>
+        
+      </section>
+      <aside class="credits" aria-labelledby="credits">
+        <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
+        <dl>
+          <div><dt>3D models</dt><dd>None from outside. The temples, players, trees, lanterns and skies are all built in code.</dd></div>
+          <div><dt>Textures</dt><dd>Floor, wall, roof, wood, sand and rock textures from <a href="https://polyhaven.com">Poly Haven</a>, including Large Grey Tiles and Rough Wood by Rob Tuytel and Roof Tiles by Stephan Seeliger. Free to use (CC0). The water ripple texture comes from the <a href="https://threejs.org">three.js</a> examples (MIT licence).</dd></div>
+          <div><dt>Sound</dt><dd>Made in code. No sound files.</dd></div>
+          <div><dt>Built with</dt><dd><a href="https://threejs.org">three.js</a> and <a href="https://peerjs.com">PeerJS</a> for online play.</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <nav class="more-slop" aria-label="More projects">
+      <a class="next-card" href="../boatrunners/" style="--accent: #3DD6B5">
+        <img src="../covers/boatrunners.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Newer</small><b>Boatrunners</b></span>
+      </a>
+      <a class="next-card" href="../mission-control/" style="--accent: #FFC93C">
+        <img src="../covers/mission-control.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Older</small><b>Mission Control</b></span>
+      </a>
+    </nav>
     <footer class="foot">Made with AI and a lot of trial and error. <a href="../">Back to all the slop</a></footer>
   </main>
   <script type="module" src="../letters.js"></script>

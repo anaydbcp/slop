@@ -13,23 +13,44 @@
 <body>
   <main class="project" style="--accent: #FF5A4E">
     <a class="back" href="../">← All the slop</a>
-    <h1 class="project-title" data-letters="Memorizer" data-face="#FF5A4E">Memorizer</h1>
-    <img class="hero" src="../covers/memorizer.svg" alt="A script whose words fade away line by line, beside a microphone and a row of keys" width="640" height="400">
-    <section class="about">
-      <p>Paste in a speech, poem or script, and blank lines split it into sections.</p>
-      <p>Read it through, then let Fade hide more and more of the words. Drill has you type just the first letter of each word. Recall has you type the whole thing from memory, shows every mistake, and then has you retype each line you missed until you get it right a few times in a row.</p>
-      <p>If you type in steno, Chords shows the keys for the next word, taken from Plover’s dictionary.</p>
-      <a class="play" href="https://anaydbcp.github.io/memorizer/">Open Memorizer</a>
-    </section>
-    
-    <section class="credits" aria-labelledby="credits">
-      <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
-      <dl>
-        <div><dt>Art and sound</dt><dd>None. Everything on screen is drawn in code.</dd></div>
-        <div><dt>Font</dt><dd><a href="https://fonts.google.com/specimen/Newsreader">Newsreader</a>, from Google Fonts.</dd></div>
-        <div><dt>Steno chords</dt><dd>From the default dictionary of <a href="https://www.openstenoproject.org/plover/">Plover</a>, the free steno program by the Open Steno Project.</dd></div>
-      </dl>
-    </section>
+    <header class="hero-row">
+      <div class="hero-text">
+        <h1 class="project-title" data-letters="Memorizer" data-face="#FF5A4E">Memorizer</h1>
+        <p class="lead">Learn a speech, poem or script by heart. Paste it in, then let the words fade away until you can type it all from memory.</p>
+        <div class="actions">
+          <a class="play" href="https://anaydbcp.github.io/memorizer/">Open Memorizer</a>
+          <a class="ghost" href="#credits">See the credits</a>
+        </div>
+      </div>
+      <img class="hero" src="../covers/memorizer.svg" alt="A script whose words fade away line by line, beside a microphone and a row of keys" width="640" height="400">
+    </header>
+    <div class="details">
+      <section class="about" aria-labelledby="about">
+        <h2 id="about" class="section-title" data-letters="About">About</h2>
+        <p>Paste in a speech, poem or script, and blank lines split it into sections.</p>
+        <p>Read it through, then let Fade hide more and more of the words. Drill has you type just the first letter of each word. Recall has you type the whole thing from memory, shows every mistake, and then has you retype each line you missed until you get it right a few times in a row.</p>
+        <p>If you type in steno, Chords shows the keys for the next word, taken from Plover’s dictionary.</p>
+        
+      </section>
+      <aside class="credits" aria-labelledby="credits">
+        <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
+        <dl>
+          <div><dt>Art and sound</dt><dd>None. Everything on screen is drawn in code.</dd></div>
+          <div><dt>Font</dt><dd><a href="https://fonts.google.com/specimen/Newsreader">Newsreader</a>, from Google Fonts.</dd></div>
+          <div><dt>Steno chords</dt><dd>From the default dictionary of <a href="https://www.openstenoproject.org/plover/">Plover</a>, the free steno program by the Open Steno Project.</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <nav class="more-slop" aria-label="More projects">
+      <a class="next-card" href="../sci-fi-shooter/" style="--accent: #7B8CFF">
+        <img src="../covers/sci-fi-shooter.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Newer</small><b>Sci-Fi Shooter</b></span>
+      </a>
+      <a class="next-card" href="../city-drive/" style="--accent: #FF5A4E">
+        <img src="../covers/city-drive.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Older</small><b>City Drive</b></span>
+      </a>
+    </nav>
     <footer class="foot">Made with AI and a lot of trial and error. <a href="../">Back to all the slop</a></footer>
   </main>
   <script type="module" src="../letters.js"></script>

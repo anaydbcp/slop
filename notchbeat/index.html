@@ -13,23 +13,44 @@
 <body>
   <main class="project" style="--accent: #FF5A4E">
     <a class="back" href="../">← All the slop</a>
-    <h1 class="project-title" data-letters="NotchBeat" data-face="#FF5A4E">NotchBeat</h1>
-    <img class="hero" src="../covers/notchbeat.svg" alt="A laptop notch opening into a two-lane rhythm game, with the D, F, J and K keys below" width="640" height="400">
-    <section class="about">
-      <p>A Mac app that turns the MacBook notch into a little Spotify &quot;now playing&quot; island. Click it and it drops down into a two-lane rhythm game whose notes follow the song you are listening to.</p>
-      <p>Hit the top lane with D or F and the bottom lane with J or K. There are held notes, drumrolls to mash and chords to hit on both lanes at once. The notes follow the song’s drums: kicks on one lane, snares and claps on the other, with busier patterns in the loud parts.</p>
-      <p>The lanes take their colours from the album cover, the effects grow with your combo up to FEVER at 100, and the game never makes a sound of its own: you only hear the song.</p>
-      <p>It needs a Mac with a notch and Spotify, and you build it from the code.</p>
-      <a class="play" href="https://github.com/anaydbcp/notch-beat">Get the code on GitHub</a>
-    </section>
-    <figure class="shot"><img src="../screenshots/notchbeat.webp" alt="NotchBeat open under the notch: two lanes, D F and J K to hit, Space to start, and a Play button" width="1256" height="450" loading="lazy"><figcaption>NotchBeat opened up from the notch.</figcaption></figure>
-    <section class="credits" aria-labelledby="credits">
-      <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
-      <dl>
-        <div><dt>Art and sound</dt><dd>None. It plays no sounds of its own, and the colours come from the album cover of whatever you are listening to.</dd></div>
-        <div><dt>Built with</dt><dd><a href="https://tauri.app">Tauri</a>, Rust, React and TypeScript.</dd></div>
-      </dl>
-    </section>
+    <header class="hero-row">
+      <div class="hero-text">
+        <h1 class="project-title" data-letters="NotchBeat" data-face="#FF5A4E">NotchBeat</h1>
+        <p class="lead">A rhythm game that lives in your MacBook notch and plays along with whatever you have on Spotify.</p>
+        <div class="actions">
+          <a class="play" href="https://github.com/anaydbcp/notch-beat">Get the code on GitHub</a>
+          <a class="ghost" href="#credits">See the credits</a>
+        </div>
+      </div>
+      <img class="hero" src="../covers/notchbeat.svg" alt="A laptop notch opening into a two-lane rhythm game, with the D, F, J and K keys below" width="640" height="400">
+    </header>
+    <div class="details">
+      <section class="about" aria-labelledby="about">
+        <h2 id="about" class="section-title" data-letters="About">About</h2>
+        <p>A Mac app that turns the MacBook notch into a little Spotify &quot;now playing&quot; island. Click it and it drops down into a two-lane rhythm game whose notes follow the song you are listening to.</p>
+        <p>Hit the top lane with D or F and the bottom lane with J or K. There are held notes, drumrolls to mash and chords to hit on both lanes at once. The notes follow the song’s drums: kicks on one lane, snares and claps on the other, with busier patterns in the loud parts.</p>
+        <p>The lanes take their colours from the album cover, the effects grow with your combo up to FEVER at 100, and the game never makes a sound of its own: you only hear the song.</p>
+        <p>It needs a Mac with a notch and Spotify, and you build it from the code.</p>
+        <figure class="shot"><img src="../screenshots/notchbeat.webp" alt="NotchBeat open under the notch: two lanes, D F and J K to hit, Space to start, and a Play button" width="1256" height="450" loading="lazy"><figcaption>NotchBeat opened up from the notch.</figcaption></figure>
+      </section>
+      <aside class="credits" aria-labelledby="credits">
+        <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
+        <dl>
+          <div><dt>Art and sound</dt><dd>None. It plays no sounds of its own, and the colours come from the album cover of whatever you are listening to.</dd></div>
+          <div><dt>Built with</dt><dd><a href="https://tauri.app">Tauri</a>, Rust, React and TypeScript.</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <nav class="more-slop" aria-label="More projects">
+      <a class="next-card" href="../mission-control/" style="--accent: #FFC93C">
+        <img src="../covers/mission-control.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Newer</small><b>Mission Control</b></span>
+      </a>
+      <a class="next-card" href="../wordless/" style="--accent: #3DD6B5">
+        <img src="../covers/wordless.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Older</small><b>Wordless</b></span>
+      </a>
+    </nav>
     <footer class="foot">Made with AI and a lot of trial and error. <a href="../">Back to all the slop</a></footer>
   </main>
   <script type="module" src="../letters.js"></script>

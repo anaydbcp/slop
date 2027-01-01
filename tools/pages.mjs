@@ -180,7 +180,13 @@ export const PROJECTS = [
   },
 ];
 
-const page = (p) => `<!DOCTYPE html>
+const button = (p) => p.url ? `<a class="play" href="${p.url}">${p.verb === 'Get the code' ? 'Get the code on GitHub' : `${p.verb} ${esc(p.name)}`}</a>` : '';
+const neighbour = (p, label) => `<a class="next-card" href="../${p.slug}/" style="--accent: ${p.accent}">
+        <img src="../covers/${p.slug}.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>${label}</small><b>${esc(p.name)}</b></span>
+      </a>`;
+
+const page = (p, prev, next) => `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -195,19 +201,34 @@ const page = (p) => `<!DOCTYPE html>
 <body>
   <main class="project" style="--accent: ${p.accent}">
     <a class="back" href="../">← All the slop</a>
-    <h1 class="project-title" data-letters="${esc(p.name)}" data-face="${p.accent}">${esc(p.name)}</h1>
-    <img class="hero" src="../covers/${p.slug}.svg" alt="${esc(p.alt)}" width="640" height="400">
-    <section class="about">
-      ${p.about.map((t) => `<p>${esc(t)}</p>`).join('\n      ')}
-      ${p.url ? `<a class="play" href="${p.url}">${p.verb === 'Get the code' ? 'Get the code on GitHub' : `${p.verb} ${esc(p.name)}`}</a>` : ''}
-    </section>
-    ${p.shot ? `<figure class="shot"><img src="../screenshots/${p.shot.file}" alt="${esc(p.shot.alt)}" width="${p.shot.w}" height="${p.shot.h}" loading="lazy"><figcaption>${esc(p.shot.caption)}</figcaption></figure>` : ''}
-    <section class="credits" aria-labelledby="credits">
-      <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
-      <dl>
-        ${p.credits.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('\n        ')}
-      </dl>
-    </section>
+    <header class="hero-row">
+      <div class="hero-text">
+        <h1 class="project-title" data-letters="${esc(p.name)}" data-face="${p.accent}">${esc(p.name)}</h1>
+        <p class="lead">${esc(p.blurb)}</p>
+        <div class="actions">
+          ${button(p)}
+          <a class="ghost" href="#credits">See the credits</a>
+        </div>
+      </div>
+      <img class="hero" src="../covers/${p.slug}.svg" alt="${esc(p.alt)}" width="640" height="400">
+    </header>
+    <div class="details">
+      <section class="about" aria-labelledby="about">
+        <h2 id="about" class="section-title" data-letters="About">About</h2>
+        ${p.about.map((t) => `<p>${esc(t)}</p>`).join('\n        ')}
+        ${p.shot ? `<figure class="shot"><img src="../screenshots/${p.shot.file}" alt="${esc(p.shot.alt)}" width="${p.shot.w}" height="${p.shot.h}" loading="lazy"><figcaption>${esc(p.shot.caption)}</figcaption></figure>` : ''}
+      </section>
+      <aside class="credits" aria-labelledby="credits">
+        <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
+        <dl>
+          ${p.credits.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('\n          ')}
+        </dl>
+      </aside>
+    </div>
+    <nav class="more-slop" aria-label="More projects">
+      ${neighbour(prev, 'Newer')}
+      ${neighbour(next, 'Older')}
+    </nav>
     <footer class="foot">Made with AI and a lot of trial and error. <a href="../">Back to all the slop</a></footer>
   </main>
   <script type="module" src="../letters.js"></script>
@@ -215,11 +236,6 @@ const page = (p) => `<!DOCTYPE html>
 </html>
 `;
 
-for (const p of PROJECTS) {
-  const dir = new URL(`../${p.slug}/`, import.meta.url);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(new URL('index.html', dir), page(p));
-}
 
 // Homepage cards, newest project first (by when each GitHub repo was created;
 // Mission Control by the commit that added it, since its repo is older).
@@ -238,6 +254,12 @@ const card = (p) => `      <a class="card" href="${p.slug}/" style="--accent: ${
   const html = readFileSync(home, 'utf8');
   const bySlug = Object.fromEntries(PROJECTS.map((p) => [p.slug, p]));
   if (ORDER.length !== PROJECTS.length || ORDER.some((s) => !bySlug[s])) throw new Error('ORDER must list every project once');
+  ORDER.forEach((slug, i) => {
+    const p = bySlug[slug], n = ORDER.length;
+    const dir = new URL(`../${p.slug}/`, import.meta.url);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(new URL('index.html', dir), page(p, bySlug[ORDER[(i - 1 + n) % n]], bySlug[ORDER[(i + 1) % n]]));
+  });
   const cards = ORDER.map((s) => card(bySlug[s])).join('\n\n');
   const out = html.replace(/(<section class="grid" aria-label="Projects">)[\s\S]*?(\n    <\/section>)/, `$1\n${cards}$2`);
   if (out === html && !html.includes(cards)) throw new Error('could not find the project grid in index.html');

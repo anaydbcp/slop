@@ -13,24 +13,45 @@
 <body>
   <main class="project" style="--accent: #3DD6B5">
     <a class="back" href="../">← All the slop</a>
-    <h1 class="project-title" data-letters="Boatrunners" data-face="#3DD6B5">Boatrunners</h1>
-    <img class="hero" src="../covers/boatrunners.svg" alt="A rower in a round basket boat off a green island, with a pirate ship near the shore" width="640" height="400">
-    <section class="about">
-      <p>A co-op exploring game set on an island inspired by Lý Sơn, off the coast of Vietnam, with two old volcano craters, a harbour and a village.</p>
-      <p>Row a round woven basket boat or a rowboat, gather and craft, and share one world with friends.</p>
-      <p>Pirate ships turn up offshore and send raiding parties onto the island, so keep a bow handy.</p>
-      <a class="play" href="https://anaydbcp.github.io/boatrunners/">Play Boatrunners</a>
-    </section>
-    
-    <section class="credits" aria-labelledby="credits">
-      <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
-      <dl>
-        <div><dt>3D models</dt><dd>All the models are by <a href="https://quaternius.com">Quaternius</a>: the Medieval Village, Stylized Nature and Fantasy Props MegaKits, Universal Base Characters, Modular Character Outfits (Fantasy), Universal Animation Library, the Pirate Kit, Ultimate Fantasy RTS, Ultimate Animated Animals, Lowpoly Animated Animals, the Fish Pack, Ultimate RPG Items and Quaternius’ boats. Free to use (CC0).</dd></div>
-        <div><dt>Sound effects</dt><dd>From <a href="https://kenney.nl">Kenney</a>’s RPG Audio and Impact Sounds packs. Free to use (CC0).</dd></div>
-        <div><dt>Music</dt><dd>Made in code. No music files.</dd></div>
-        <div><dt>Built with</dt><dd><a href="https://threejs.org">three.js</a> and <a href="https://rapier.rs">Rapier</a> physics.</dd></div>
-      </dl>
-    </section>
+    <header class="hero-row">
+      <div class="hero-text">
+        <h1 class="project-title" data-letters="Boatrunners" data-face="#3DD6B5">Boatrunners</h1>
+        <p class="lead">Row a round basket boat around an island off Vietnam, explore the village with friends, and keep an eye out for pirates.</p>
+        <div class="actions">
+          <a class="play" href="https://anaydbcp.github.io/boatrunners/">Play Boatrunners</a>
+          <a class="ghost" href="#credits">See the credits</a>
+        </div>
+      </div>
+      <img class="hero" src="../covers/boatrunners.svg" alt="A rower in a round basket boat off a green island, with a pirate ship near the shore" width="640" height="400">
+    </header>
+    <div class="details">
+      <section class="about" aria-labelledby="about">
+        <h2 id="about" class="section-title" data-letters="About">About</h2>
+        <p>A co-op exploring game set on an island inspired by Lý Sơn, off the coast of Vietnam, with two old volcano craters, a harbour and a village.</p>
+        <p>Row a round woven basket boat or a rowboat, gather and craft, and share one world with friends.</p>
+        <p>Pirate ships turn up offshore and send raiding parties onto the island, so keep a bow handy.</p>
+        
+      </section>
+      <aside class="credits" aria-labelledby="credits">
+        <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
+        <dl>
+          <div><dt>3D models</dt><dd>All the models are by <a href="https://quaternius.com">Quaternius</a>: the Medieval Village, Stylized Nature and Fantasy Props MegaKits, Universal Base Characters, Modular Character Outfits (Fantasy), Universal Animation Library, the Pirate Kit, Ultimate Fantasy RTS, Ultimate Animated Animals, Lowpoly Animated Animals, the Fish Pack, Ultimate RPG Items and Quaternius’ boats. Free to use (CC0).</dd></div>
+          <div><dt>Sound effects</dt><dd>From <a href="https://kenney.nl">Kenney</a>’s RPG Audio and Impact Sounds packs. Free to use (CC0).</dd></div>
+          <div><dt>Music</dt><dd>Made in code. No music files.</dd></div>
+          <div><dt>Built with</dt><dd><a href="https://threejs.org">three.js</a> and <a href="https://rapier.rs">Rapier</a> physics.</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <nav class="more-slop" aria-label="More projects">
+      <a class="next-card" href="../halo/" style="--accent: #7B8CFF">
+        <img src="../covers/halo.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Newer</small><b>Halo</b></span>
+      </a>
+      <a class="next-card" href="../takraw/" style="--accent: #FFC93C">
+        <img src="../covers/takraw.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Older</small><b>Takraw</b></span>
+      </a>
+    </nav>
     <footer class="foot">Made with AI and a lot of trial and error. <a href="../">Back to all the slop</a></footer>
   </main>
   <script type="module" src="../letters.js"></script>

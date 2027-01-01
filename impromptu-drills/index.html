@@ -13,21 +13,42 @@
 <body>
   <main class="project" style="--accent: #FFC93C">
     <a class="back" href="../">← All the slop</a>
-    <h1 class="project-title" data-letters="Impromptu Drills" data-face="#FFC93C">Impromptu Drills</h1>
-    <img class="hero" src="../covers/impromptu-drills.svg" alt="A prize wheel to spin for a theme, a stopwatch and a speech bubble" width="640" height="400">
-    <section class="about">
-      <p>Practice drills for NSDA Impromptu, the speech event where you get a prompt and a few minutes to build a speech on the spot.</p>
-      <p>Spin is the real thing: spin for a theme, get three prompts, pick one, prep and give the speech. The short drills each train one skill: Link It connects a random prompt to an unrelated thesis, Keep Talking has you prove a thesis with one example for as long as you can, Prove It is one full body point, and Roadmap is the opening with a hook and a preview.</p>
-      <p>It comes with over 11,000 themed prompts in 65 themes, plus theses and real-world examples to work with. You get the material and a clock, and you do the talking.</p>
-      <a class="play" href="https://impromptu-drills.netlify.app/">Open Impromptu Drills</a>
-    </section>
-    
-    <section class="credits" aria-labelledby="credits">
-      <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
-      <dl>
-        <div><dt>Art and sound</dt><dd>None. It is all text and a timer.</dd></div>
-      </dl>
-    </section>
+    <header class="hero-row">
+      <div class="hero-text">
+        <h1 class="project-title" data-letters="Impromptu Drills" data-face="#FFC93C">Impromptu Drills</h1>
+        <p class="lead">Practice for NSDA Impromptu speaking. Spin for a theme, get your prompts and a clock, and say it out loud.</p>
+        <div class="actions">
+          <a class="play" href="https://impromptu-drills.netlify.app/">Open Impromptu Drills</a>
+          <a class="ghost" href="#credits">See the credits</a>
+        </div>
+      </div>
+      <img class="hero" src="../covers/impromptu-drills.svg" alt="A prize wheel to spin for a theme, a stopwatch and a speech bubble" width="640" height="400">
+    </header>
+    <div class="details">
+      <section class="about" aria-labelledby="about">
+        <h2 id="about" class="section-title" data-letters="About">About</h2>
+        <p>Practice drills for NSDA Impromptu, the speech event where you get a prompt and a few minutes to build a speech on the spot.</p>
+        <p>Spin is the real thing: spin for a theme, get three prompts, pick one, prep and give the speech. The short drills each train one skill: Link It connects a random prompt to an unrelated thesis, Keep Talking has you prove a thesis with one example for as long as you can, Prove It is one full body point, and Roadmap is the opening with a hook and a preview.</p>
+        <p>It comes with over 11,000 themed prompts in 65 themes, plus theses and real-world examples to work with. You get the material and a clock, and you do the talking.</p>
+        
+      </section>
+      <aside class="credits" aria-labelledby="credits">
+        <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
+        <dl>
+          <div><dt>Art and sound</dt><dd>None. It is all text and a timer.</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <nav class="more-slop" aria-label="More projects">
+      <a class="next-card" href="../lit-roadmap/" style="--accent: #7B8CFF">
+        <img src="../covers/lit-roadmap.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Newer</small><b>Lit Roadmap</b></span>
+      </a>
+      <a class="next-card" href="../restaurant/" style="--accent: #3DD6B5">
+        <img src="../covers/restaurant.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Older</small><b>Restaurant</b></span>
+      </a>
+    </nav>
     <footer class="foot">Made with AI and a lot of trial and error. <a href="../">Back to all the slop</a></footer>
   </main>
   <script type="module" src="../letters.js"></script>

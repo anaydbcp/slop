@@ -13,24 +13,45 @@
 <body>
   <main class="project" style="--accent: #7B8CFF">
     <a class="back" href="../">← All the slop</a>
-    <h1 class="project-title" data-letters="Sci-Fi Shooter" data-face="#7B8CFF">Sci-Fi Shooter</h1>
-    <img class="hero" src="../covers/sci-fi-shooter.svg" alt="Floating neon rooftops at night, a rival mid-dash in your crosshair, and your gun in the corner" width="640" height="400">
-    <section class="about">
-      <p>A fast first-person shooter across floating neon rooftops. Play free-for-all or team deathmatch, online with other people or offline against bots.</p>
-      <p>You get a sniper, a pistol and a knife. Jump, and jump again in the air, climb onto crates and ledges, and dash on the ground or mid-air. Falling off kills you, so watch the edges.</p>
-      <p>Kills earn style points: chain tricks to climb from Dusty all the way to SSSingularity. It is just for show and does not count toward the score. The knife can parry, and a good parry stuns whoever swung.</p>
-      <a class="play" href="https://anaydbcp.github.io/scifi-shooter/">Play Sci-Fi Shooter</a>
-    </section>
-    
-    <section class="credits" aria-labelledby="credits">
-      <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
-      <dl>
-        <div><dt>3D models</dt><dd>By <a href="https://quaternius.com">Quaternius</a>: Universal Animation Library (the character and animations), Sci-Fi Modular Guns and the Cyberpunk Game Kit (the rooftops). Free to use (CC0).</dd></div>
-        <div><dt>Sound</dt><dd>From <a href="https://opengameart.org">OpenGameArt</a>: sci-fi, interface, RPG and digital sounds by Kenney, sound effects by rubberduck, gun reloads by SpringySpringo, a heartbeat by bart, ambience by Fun Gi Development and the menu music by HaelDB. Free to use (CC0).</dd></div>
-        <div><dt>Font</dt><dd><a href="https://fonts.google.com/specimen/Tektur">Tektur</a>, under the SIL Open Font License.</dd></div>
-        <div><dt>Built with</dt><dd><a href="https://threejs.org">three.js</a>.</dd></div>
-      </dl>
-    </section>
+    <header class="hero-row">
+      <div class="hero-text">
+        <h1 class="project-title" data-letters="Sci-Fi Shooter" data-face="#7B8CFF">Sci-Fi Shooter</h1>
+        <p class="lead">A fast first-person shooter on floating neon rooftops. Free-for-all or team deathmatch, online or against bots.</p>
+        <div class="actions">
+          <a class="play" href="https://anaydbcp.github.io/scifi-shooter/">Play Sci-Fi Shooter</a>
+          <a class="ghost" href="#credits">See the credits</a>
+        </div>
+      </div>
+      <img class="hero" src="../covers/sci-fi-shooter.svg" alt="Floating neon rooftops at night, a rival mid-dash in your crosshair, and your gun in the corner" width="640" height="400">
+    </header>
+    <div class="details">
+      <section class="about" aria-labelledby="about">
+        <h2 id="about" class="section-title" data-letters="About">About</h2>
+        <p>A fast first-person shooter across floating neon rooftops. Play free-for-all or team deathmatch, online with other people or offline against bots.</p>
+        <p>You get a sniper, a pistol and a knife. Jump, and jump again in the air, climb onto crates and ledges, and dash on the ground or mid-air. Falling off kills you, so watch the edges.</p>
+        <p>Kills earn style points: chain tricks to climb from Dusty all the way to SSSingularity. It is just for show and does not count toward the score. The knife can parry, and a good parry stuns whoever swung.</p>
+        
+      </section>
+      <aside class="credits" aria-labelledby="credits">
+        <h2 id="credits" class="credits-title" data-letters="Credits" data-face="#FFF8EC">Credits</h2>
+        <dl>
+          <div><dt>3D models</dt><dd>By <a href="https://quaternius.com">Quaternius</a>: Universal Animation Library (the character and animations), Sci-Fi Modular Guns and the Cyberpunk Game Kit (the rooftops). Free to use (CC0).</dd></div>
+          <div><dt>Sound</dt><dd>From <a href="https://opengameart.org">OpenGameArt</a>: sci-fi, interface, RPG and digital sounds by Kenney, sound effects by rubberduck, gun reloads by SpringySpringo, a heartbeat by bart, ambience by Fun Gi Development and the menu music by HaelDB. Free to use (CC0).</dd></div>
+          <div><dt>Font</dt><dd><a href="https://fonts.google.com/specimen/Tektur">Tektur</a>, under the SIL Open Font License.</dd></div>
+          <div><dt>Built with</dt><dd><a href="https://threejs.org">three.js</a>.</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <nav class="more-slop" aria-label="More projects">
+      <a class="next-card" href="../restaurant/" style="--accent: #3DD6B5">
+        <img src="../covers/restaurant.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Newer</small><b>Restaurant</b></span>
+      </a>
+      <a class="next-card" href="../memorizer/" style="--accent: #FF5A4E">
+        <img src="../covers/memorizer.svg" alt="" width="640" height="400" loading="lazy">
+        <span><small>Older</small><b>Memorizer</b></span>
+      </a>
+    </nav>
     <footer class="foot">Made with AI and a lot of trial and error. <a href="../">Back to all the slop</a></footer>
   </main>
   <script type="module" src="../letters.js"></script>
