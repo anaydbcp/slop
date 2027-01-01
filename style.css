@@ -123,7 +123,7 @@ a.card:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   background: #fff; border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink);
   transition: transform .15s ease, box-shadow .15s ease;
 }
-.next-card:last-child { flex-direction: row-reverse; text-align: right; }
+.next-card.older { grid-column: 2; flex-direction: row-reverse; text-align: right; }
 .next-card:hover { transform: translate(-2px, -3px); box-shadow: 6px 7px 0 var(--ink); }
 .next-card img { width: 112px; height: auto; border: 2px solid var(--ink); border-radius: 10px; background: var(--accent); flex: none; }
 .next-card span { display: flex; flex-direction: column; min-width: 0; }
@@ -142,6 +142,7 @@ a.card:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   .about { font-size: 17px; }
   .credits { padding: 20px; }
   .more-slop { grid-template-columns: 1fr; }
+  .next-card.older { grid-column: 1; }
   .next-card img { width: 88px; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -184,7 +184,7 @@ export const PROJECTS = [
 const ver = (f) => createHash('sha1').update(readFileSync(new URL(`../${f}`, import.meta.url))).digest('hex').slice(0, 8);
 const CSS_V = ver('style.css'), JS_V = ver('letters.js');
 const button = (p) => p.url ? `<a class="play" href="${p.url}">${p.verb === 'Get the code' ? 'Get the code on GitHub' : `${p.verb} ${esc(p.name)}`}</a>` : '';
-const neighbour = (p, label) => `<a class="next-card" href="../${p.slug}/" style="--accent: ${p.accent}">
+const neighbour = (p, label) => !p ? '' : `<a class="next-card ${label.toLowerCase()}" href="../${p.slug}/" style="--accent: ${p.accent}">
         <img src="../covers/${p.slug}.svg" alt="" width="640" height="400" loading="lazy">
         <span><small>${label}</small><b>${esc(p.name)}</b></span>
       </a>`;
@@ -258,10 +258,10 @@ const card = (p) => `      <a class="card" href="${p.slug}/" style="--accent: ${
   const bySlug = Object.fromEntries(PROJECTS.map((p) => [p.slug, p]));
   if (ORDER.length !== PROJECTS.length || ORDER.some((s) => !bySlug[s])) throw new Error('ORDER must list every project once');
   ORDER.forEach((slug, i) => {
-    const p = bySlug[slug], n = ORDER.length;
+    const p = bySlug[slug];
     const dir = new URL(`../${p.slug}/`, import.meta.url);
     mkdirSync(dir, { recursive: true });
-    writeFileSync(new URL('index.html', dir), page(p, bySlug[ORDER[(i - 1 + n) % n]], bySlug[ORDER[(i + 1) % n]]));
+    writeFileSync(new URL('index.html', dir), page(p, bySlug[ORDER[i - 1]], bySlug[ORDER[i + 1]]));
   });
   const cards = ORDER.map((s) => card(bySlug[s])).join('\n\n');
   const out = html.replace(/(<section class="grid" aria-label="Projects">)[\s\S]*?(\n    <\/section>)/, `$1\n${cards}$2`)
