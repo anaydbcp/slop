@@ -287,7 +287,7 @@ function halo() {
     el('rect', rect(210, 136, 150, 10, '#B7B3CC', { rx: 4, 'stroke-width': 0 })) + el('rect', rect(364, 130, 3, 22, INK, { 'stroke-width': 0 })), 'translate(60 80)');
   // the ring icon floating above, with a glow ring
   b += el('circle', circ(520, 80, 52, 'none', { stroke: CREAM, 'stroke-width': 4, 'stroke-dasharray': '4 10' }));
-  b += g(el('circle', circ(SH, SH, 34, 'none', { stroke: INK, 'stroke-width': 18 })) + el('circle', circ(0, 0, 34, 'none', { stroke: INK, 'stroke-width': 22 })) + el('circle', circ(0, 0, 34, 'none', { stroke: SUN, 'stroke-width': 12 })), 'translate(520 80)');
+  b += g(el('circle', circ(0, 0, 34, 'none', { stroke: INK, 'stroke-width': 22 })) + el('circle', circ(0, 0, 34, 'none', { stroke: SUN, 'stroke-width': 12 })), 'translate(520 80)');
   b += sparkle(440, 40, 10, CREAM) + sparkle(600, 170, 8, SUN) + sparkle(40, 50, 8, CREAM);
   return svg('Halo cover: a browser window with its tabs down the left side and a search bar in the middle, under a glowing ring', PERI, b);
 }
