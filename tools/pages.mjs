@@ -11,7 +11,7 @@ export const PROJECTS = [
     blurb: 'Start on your own tall pillar with a few planks, bridge to the middle, and knock everyone else off. Last one standing wins.',
     about: [
       'A first-person block game for up to eight players, online with friends or against bots. Everyone starts on a pillar with a handful of planks and one life, and gets a random item every so often.',
-      'The closer you are to the middle, the better the items. Dig up the lucky blocks, grab a key to open the chests on empty towers, or place a bouncy block under you to launch into the air. Besides swords and axes there is a hedgehog that explodes, a chick that lays a bridge, a pig that blasts you off, and a fence that barely hurts but sends people flying.',
+      'The closer you are to the middle, the better the items. Dig up the lucky blocks, open the chests on empty towers, or place a bouncy block under you to launch into the air. Besides swords and axes there is a hedgehog that explodes, a chick that lays a bridge, a pig that blasts you off, and a fence that barely hurts but sends people flying.',
       'Falling off is how most people lose, and a storm closes in to keep things moving. Make a private lobby, share the link, and pick free for all or teams, how many bots, how many planks, and whether the storm and chests are on.',
     ],
     credits: [
