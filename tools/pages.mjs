@@ -6,6 +6,21 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 export const PROJECTS = [
   {
+    slug: 'spin-the-block', name: 'Spin the Block', accent: '#FFC93C', verb: 'Play', url: 'https://anaydbcp.github.io/spin-the-block/',
+    alt: 'A blocky player building a plank bridge to an island where a gold lucky block spins, while another player falls and a storm closes in',
+    blurb: 'Start on your own tall pillar with a few planks, bridge to the middle, and knock everyone else off. Last one standing wins.',
+    about: [
+      'A first-person block game for up to eight players, online with friends or against bots. Everyone starts on a pillar with a handful of planks and one life, and gets a random item every so often.',
+      'The closer you are to the middle, the better the items. Dig up the lucky blocks, grab a key to open the chests on empty towers, or place a bouncy block under you to launch into the air. Besides swords and axes there is a hedgehog that explodes, a chick that lays a bridge, a pig that blasts you off, and a fence that barely hurts but sends people flying.',
+      'Falling off is how most people lose, and a storm closes in to keep things moving. Make a private lobby, share the link, and pick free for all or teams, how many bots, how many planks, and whether the storm and chests are on.',
+    ],
+    credits: [
+      ['3D models', 'The blocks, characters, animals, tools and trees are from the <a href="https://quaternius.com/packs/cubeworldkit.html">Cube World Kit</a> by Quaternius. Free to use (CC0).'],
+      ['Sound', 'Made in code. No sound files.'],
+      ['Built with', '<a href="https://threejs.org">three.js</a>, with Cloudflare Workers for online play.'],
+    ],
+  },
+  {
     slug: 'restaurant', name: 'Restaurant', accent: '#3DD6B5', verb: 'Play', url: 'https://anaydbcp.github.io/restaurant/',
     alt: 'A rabbit chef with a knife behind a sushi conveyor belt, next to a steaming bowl of ramen',
     blurb: 'Run a sushi kitchen with up to three friends. Make nigiri, rolls and ramen, and see how many nights you can last.',
@@ -243,7 +258,7 @@ const page = (p, prev, next) => `<!DOCTYPE html>
 // Homepage cards, newest project first (by when each GitHub repo was created;
 // Mission Control by the commit that added it, since its repo is older).
 // Lit Roadmap and Impromptu Drills have no repo to date them, so they go last.
-export const ORDER = ['restaurant', 'sci-fi-shooter', 'memorizer', 'city-drive', 'halo', 'boatrunners', 'takraw', 'mission-control', 'notchbeat', 'wordless', 'lit-roadmap', 'impromptu-drills'];
+export const ORDER = ['spin-the-block', 'restaurant', 'sci-fi-shooter', 'memorizer', 'city-drive', 'halo', 'boatrunners', 'takraw', 'mission-control', 'notchbeat', 'wordless', 'lit-roadmap', 'impromptu-drills'];
 const card = (p) => `      <a class="card" href="${p.slug}/" style="--accent: ${p.accent}">
         <img class="cover" src="covers/${p.slug}.svg" alt="${esc(p.alt)}" width="640" height="400">
         <div class="body">

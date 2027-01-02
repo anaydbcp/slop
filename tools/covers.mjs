@@ -387,6 +387,54 @@ function restaurant() {
   return svg('Restaurant cover: a rabbit chef with a knife behind a sushi conveyor belt, next to a steaming bowl of ramen', MINT, b);
 }
 
+// ---------- Spin the Block: bridging from a pillar to an island with a spinning lucky block ----------
+function spinTheBlock() {
+  const GRASS = '#7BD148', DIRT = '#B9763F', STONE = '#8C89A6', DARK = '#6B688A', WOOD = '#E8A95B', STORM = '#4B3F8F', SKIN = '#F2C08A', FLAT = { 'stroke-width': 0 };
+  let b = '';
+  // clouds
+  for (const [x, y, w] of [[44, 44, 110], [452, 50, 84]]) b += sh('rect', rect(x, y, w, 24, CREAM), 4) + sh('rect', rect(x + 20, y - 16, w * .5, 22, CREAM), 4) + el('rect', rect(x + 22, y + 2, w * .5 - 4, 8, CREAM, FLAT));
+  // the storm closing in from the right
+  b += sh('path', path('M652 -10 L560 -10 L582 40 L552 84 L586 138 L560 190 L592 246 L566 300 L594 350 L574 412 L652 412 Z', STORM), -6);
+  b += sh('path', path('M618 60 L592 118 L610 118 L596 168 L634 104 L614 104 L630 60 Z', SUN), 4);
+  // pillars that run off the bottom
+  const pillar = (x, y, w) => sh('rect', rect(x, y, w, 420 - y, STONE)) + el('rect', rect(x + w * .68, y, w * .32, 420 - y, DARK)) +
+    [70, 130].map((d) => el('path', path(`M${x} ${y + d} L${x + w} ${y + d} M${x + w * .34} ${y + d} L${x + w * .34} ${y + d + 22} M${x} ${y + d + 22} L${x + w} ${y + d + 22}`, 'none', { 'stroke-width': 3 }))).join('') +
+    sh('rect', rect(x - 4, y, w + 8, 30, DIRT), 4) + el('rect', rect(x - 4, y, w + 8, 14, GRASS));
+  b += pillar(26, 232, 104) + pillar(478, 210, 74);
+  // locked chest on the empty tower
+  b += sh('rect', rect(490, 176, 50, 34, WOOD), 4) + sh('path', path('M490 180 L490 168 Q490 156 502 156 L528 156 Q540 156 540 168 L540 180 Z', '#C98238'), 4) + el('rect', rect(508, 174, 14, 16, SUN, { 'stroke-width': 3 }));
+  // the island
+  b += sh('path', path('M268 262 L444 262 L430 300 L404 300 L396 334 L372 334 L364 372 L340 372 L334 336 L308 336 L302 302 L280 302 Z', STONE));
+  b += el('path', path('M392 264 L440 264 L429 298 L402 298 L394 332 L371 332 Z', DARK, FLAT)) + el('path', path('M268 262 L444 262 L430 300 L404 300 L396 334 L372 334 L364 372 L340 372 L334 336 L308 336 L302 302 L280 302 Z'));
+  b += sh('rect', rect(262, 232, 188, 32, DIRT), 4) + el('rect', rect(262, 232, 188, 15, GRASS));
+  // tufts of grass and a key
+  for (const x of [276, 430]) b += el('path', path(`M${x} 232 L${x - 5} 218 M${x + 5} 232 L${x + 6} 214 M${x + 10} 232 L${x + 16} 221`, 'none', { stroke: INK, 'stroke-width': 4 }));
+  // the lucky block, mid-spin
+  const cx = 356, cy = 138, r = 58, k = r * .5;
+  b += el('ellipse', { cx, cy: 232, rx: 44, ry: 7, fill: INK, ...FLAT });
+  b += sh('path', path(`M${cx} ${cy - r} L${cx + r} ${cy - k} L${cx + r} ${cy + k} L${cx} ${cy + r} L${cx - r} ${cy + k} L${cx - r} ${cy - k} Z`, SUN), 7);
+  b += el('path', path(`M${cx} ${cy - r} L${cx + r} ${cy - k} L${cx} ${cy} L${cx - r} ${cy - k} Z`, '#FFE48A')) + el('path', path(`M${cx} ${cy} L${cx + r} ${cy - k} L${cx + r} ${cy + k} L${cx} ${cy + r} Z`, '#F2A93B'));
+  const mark = (m) => `<g transform="matrix(${m})">${el('path', path('M-11 -8 Q-11 -20 0 -20 Q12 -20 12 -9 Q12 -1 0 3 L0 8', 'none', { 'stroke-width': 9, stroke: INK }))}${el('circle', circ(0, 21, 5.5, INK, FLAT))}</g>`;
+  b += mark(`.84 .42 0 .84 ${cx - r / 2} ${cy + k / 2 + 1}`) + mark(`.84 -.42 0 .84 ${cx + r / 2} ${cy + k / 2 + 1}`);
+  // spin arrows
+  const spin = (d, head) => el('path', path(d, 'none', { 'stroke-width': 14 })) + el('path', path(head, CREAM)) + el('path', path(d, 'none', { 'stroke-width': 6, stroke: CREAM }));
+  b += spin('M276 168 Q262 128 286 100', 'M298 84 L296 112 L274 98 Z') + spin('M436 108 Q450 148 426 176', 'M414 192 L416 164 L438 178 Z');
+  // plank bridge
+  for (let i = 0; i < 3; i++) b += sh('rect', rect(134 + i * 30, 232, 30, 26, WOOD), 4) + el('path', path(`M${140 + i * 30} 245 L${158 + i * 30} 245`, 'none', { 'stroke-width': 2.5 }));
+  b += el('rect', rect(227, 232, 30, 26, 'none', { stroke: CREAM, 'stroke-dasharray': '6 7' }));
+  // people made of boxes
+  const person = (shirt, hair, arms) => sh('rect', rect(-15, 26, 13, 28, '#3B3654'), 3) + sh('rect', rect(2, 26, 13, 28, '#3B3654'), 3) + arms(shirt) + sh('rect', rect(-17, -6, 34, 34, shirt), 4) +
+    sh('rect', rect(-22, -46, 44, 40, SKIN), 4) + el('rect', rect(-22, -46, 44, 13, hair));
+  const arm = (x, y, deg, shirt) => g(sh('rect', rect(-6, 0, 12, 30, shirt), 3) + el('rect', rect(-6, 22, 12, 10, SKIN, { 'stroke-width': 3 })), `translate(${x} ${y}) rotate(${deg})`);
+  const eye = (x, y) => el('rect', rect(x, y, 5, 8, INK, FLAT));
+  b += g(person(TOMATO, '#7A3E1D', (c) => arm(-16, -2, 30, c)) + eye(4, -26) + eye(14, -26) + arm(12, 2, -62, TOMATO) + sh('rect', rect(36, 4, 22, 22, WOOD), 3), 'translate(184 178)');
+  // and one who got knocked off
+  b += g(person(MINT, INK, (c) => arm(-16, 2, 140, c) + arm(16, 2, -140, c)) + eye(-11, -26) + eye(6, -26) + el('circle', circ(0, -12, 4, INK, FLAT)), 'translate(206 330) rotate(-24) scale(.86)');
+  for (const [x, y] of [[176, 272], [204, 264], [236, 274]]) b += el('path', path(`M${x} ${y} L${x} ${y + 16}`, 'none', { stroke: CREAM, 'stroke-width': 5 }));
+  b += sparkle(474, 116, 9, CREAM) + sparkle(260, 62, 11, SUN) + sparkle(416, 62, 7, CREAM);
+  return svg('Spin the Block cover: a blocky player building a plank bridge from a pillar to an island where a gold lucky block spins, while another player falls and a storm closes in', PERI, b);
+}
+
 writeFileSync(new URL('../covers/city-drive.svg', import.meta.url), cityDrive());
 writeFileSync(new URL('../covers/takraw.svg', import.meta.url), takraw());
 writeFileSync(new URL('../covers/boatrunners.svg', import.meta.url), boatrunners());
@@ -400,3 +448,4 @@ writeFileSync(new URL('../covers/notchbeat.svg', import.meta.url), notchBeat());
 writeFileSync(new URL('../covers/mission-control.svg', import.meta.url), missionControl());
 console.log('covers written');
 writeFileSync(new URL('../covers/restaurant.svg', import.meta.url), restaurant());
+writeFileSync(new URL('../covers/spin-the-block.svg', import.meta.url), spinTheBlock());
